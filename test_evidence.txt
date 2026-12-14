@@ -1,0 +1,49 @@
+﻿=== PYTHON VERSION ===
+Python 3.14.2
+
+=== TASK 02 WORKFLOW RUN ===
+Working copy: working_practice_data.csv
+Loaded Task 01 baseline: 24 cases from bounded-tools_project/working_output.csv
+Processed 24 cases -> working_workflow_output.csv (24/24 matched expected_decision; 24/24 matched Task 01 baseline)
+Wrote full routing trace -> workflow_trace.json
+Wrote 3 validation rows -> validation_results.csv
+
+=== TASK 02 UNIT TESTS ===
+test_all_five_routing_outcomes_and_mock_handlers_never_execute (test_workflow_agent.TestSupportTriageWorkflow.test_all_five_routing_outcomes_and_mock_handlers_never_execute) ... ok
+test_end_to_end_outputs_and_original_hashes_untouched (test_workflow_agent.TestSupportTriageWorkflow.test_end_to_end_outputs_and_original_hashes_untouched) ... ok
+test_original_files_preserved_and_working_copy_valid (test_workflow_agent.TestSupportTriageWorkflow.test_original_files_preserved_and_working_copy_valid) ... ok
+test_role_neutrality_preserved_across_all_routes (test_workflow_agent.TestSupportTriageWorkflow.test_role_neutrality_preserved_across_all_routes) ... ok
+test_t01_normal_inputs_and_all_24_cases (test_workflow_agent.TestSupportTriageWorkflow.test_t01_normal_inputs_and_all_24_cases) ... ok
+test_t02_missing_or_empty_inputs (test_workflow_agent.TestSupportTriageWorkflow.test_t02_missing_or_empty_inputs) ... ok
+test_t03_constraint_violations_and_invalid_vs_denied (test_workflow_agent.TestSupportTriageWorkflow.test_t03_constraint_violations_and_invalid_vs_denied) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.185s
+
+OK
+Working copy: working_practice_data.csv
+Loaded Task 01 baseline: 24 cases from bounded-tools_project/working_output.csv
+Processed 24 cases -> working_workflow_output.csv (24/24 matched expected_decision; 24/24 matched Task 01 baseline)
+Wrote full routing trace -> workflow_trace.json
+Wrote 3 validation rows -> validation_results.csv
+
+=== TASK 01 REGRESSION TESTS ===
+test_constraint_violations_and_invalid_vs_denied_distinction (test_triage_tools.TestTriageTools.test_constraint_violations_and_invalid_vs_denied_distinction) ... ok
+test_exact_five_field_names_and_working_copy_integrity (test_triage_tools.TestTriageTools.test_exact_five_field_names_and_working_copy_integrity) ... ok
+test_missing_or_empty_inputs_not_silently_replaced (test_triage_tools.TestTriageTools.test_missing_or_empty_inputs_not_silently_replaced) ... ok
+test_normal_inputs_and_all_24_cases (test_triage_tools.TestTriageTools.test_normal_inputs_and_all_24_cases) ... ok
+test_role_does_not_grant_extra_permissions (test_triage_tools.TestTriageTools.test_role_does_not_grant_extra_permissions) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.032s
+
+OK
+
+=== ORIGINAL FILE SHA256 CHECK ===
+SHA256  1F4006707FEAC3B848CB7CF06FBDC4710F2E2B600C7D37B8AC986200286D749A  practice-data (1).csv
+SHA256  C044DB56354656FFB6BC43EF0BDC71C16FA39AE047B221D26BA01304C474F833  data-dictionary (2).csv
+SHA256  DF1B391AB2034CBADAE0A1A81B45BAC46899B74958E181335E612356E4808E91  mock-input (1).json
+SHA256  559469C6637A84F024CAB3552F16CF0371316E75826635384AA369FCBCAE8F7E  validation-template (1).csv
+SHA256  B27BACB235257C25F251659FFB23C5626FD732792CA9C3F645FF79E1EC00C991  task-brief (2).pdf
+SHA256  8719900DD61E51A511DBD56AD4A0D6A88630498FAC42075078519C8B92C0BEF9  learning-guide (1).pdf
+SHA256  1F4006707FEAC3B848CB7CF06FBDC4710F2E2B600C7D37B8AC986200286D749A  working_practice_data.csv

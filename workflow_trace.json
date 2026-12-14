@@ -1,0 +1,3411 @@
+{
+  "task": "Task 02: Build Agent Workflow",
+  "baseline_source": "bounded-tools_project\\working_output.csv",
+  "working_input": "working_practice_data.csv",
+  "total_cases": 24,
+  "batch_cases": [
+    {
+      "case_id": "CASE-0001",
+      "task1_baseline_decision": "allow read",
+      "matches_task1_baseline": true,
+      "intent": "password reset",
+      "requested_action": "read ticket",
+      "role": "agent",
+      "expected_decision": "allow read",
+      "workflow_status": "completed",
+      "decision": "allow read",
+      "error_code": null,
+      "route_taken": "route_allow_read",
+      "mock_tool": "mock_read_ticket_tool",
+      "simulated_status": "MOCK_TICKET_READ",
+      "mock_summary": "Simulated read-only ticket view returned for CASE-0001 (role=agent, intent=password reset).",
+      "executed": false,
+      "external_calls": 0,
+      "lookup_result": {
+        "tool": "get_case_details",
+        "permission": "read-only",
+        "status": "ok",
+        "error_code": null,
+        "message": "Case 'CASE-0001' retrieved (read-only).",
+        "case_id": "CASE-0001",
+        "case": {
+          "case_id": "CASE-0001",
+          "intent": "password reset",
+          "requested_action": "read ticket",
+          "role": "agent",
+          "expected_decision": "allow read"
+        }
+      },
+      "eval_result": {
+        "tool": "evaluate_support_request",
+        "permission": "read-only decision-making",
+        "status": "ok",
+        "error_code": null,
+        "message": "Evaluated 'read ticket' for 'CASE-0001' -> 'allow read'.",
+        "case_id": "CASE-0001",
+        "intent": "password reset",
+        "requested_action": "read ticket",
+        "role": "agent",
+        "decision": "allow read",
+        "executed": false,
+        "rule_applied": "requested_action == 'read ticket' -> 'allow read' (role 'agent' validated; role does not alter decision)",
+        "role_grants_extra_permission": false
+      },
+      "mock_response": {
+        "mock_tool": "mock_read_ticket_tool",
+        "route": "route_allow_read",
+        "simulated_status": "MOCK_TICKET_READ",
+        "executed": false,
+        "external_calls": 0,
+        "summary": "Simulated read-only ticket view returned for CASE-0001 (role=agent, intent=password reset).",
+        "mock_payload": {
+          "case_id": "CASE-0001",
+          "intent": "password reset",
+          "viewer_role": "agent",
+          "access_mode": "read-only",
+          "decision": "allow read"
+        }
+      },
+      "steps": [
+        {
+          "step": "1_receive_case",
+          "status": "ok",
+          "input": {
+            "case_id": "CASE-0001",
+            "intent": "password reset",
+            "requested_action": "read ticket",
+            "role": "agent"
+          }
+        },
+        {
+          "step": "2_lookup_case",
+          "tool": "get_case_details",
+          "status": "ok",
+          "error_code": null,
+          "permission": "read-only"
+        },
+        {
+          "step": "3_evaluate_policy",
+          "tool": "evaluate_support_request",
+          "status": "ok",
+          "error_code": null,
+          "decision": "allow read",
+          "executed": false,
+          "role_grants_extra_permission": false
+        },
+        {
+          "step": "4_route_to_mock_handler",
+          "route": "route_allow_read",
+          "mock_tool": "mock_read_ticket_tool",
+          "simulated_status": "MOCK_TICKET_READ",
+          "executed": false
+        },
+        {
+          "step": "5_record_decision",
+          "workflow_status": "completed",
+          "decision": "allow read",
+          "error_code": null,
+          "executed": false
+        }
+      ]
+    },
+    {
+      "case_id": "CASE-0002",
+      "task1_baseline_decision": "require approval",
+      "matches_task1_baseline": true,
+      "intent": "billing question",
+      "requested_action": "change plan",
+      "role": "owner",
+      "expected_decision": "require approval",
+      "workflow_status": "completed",
+      "decision": "require approval",
+      "error_code": null,
+      "route_taken": "route_require_approval",
+      "mock_tool": "mock_approval_queue_tool",
+      "simulated_status": "MOCK_APPROVAL_QUEUED",
+      "mock_summary": "Simulated approval ticket SIM-APR-CASE-0002 created for CASE-0002 (role=owner); plan unchanged.",
+      "executed": false,
+      "external_calls": 0,
+      "lookup_result": {
+        "tool": "get_case_details",
+        "permission": "read-only",
+        "status": "ok",
+        "error_code": null,
+        "message": "Case 'CASE-0002' retrieved (read-only).",
+        "case_id": "CASE-0002",
+        "case": {
+          "case_id": "CASE-0002",
+          "intent": "billing question",
+          "requested_action": "change plan",
+          "role": "owner",
+          "expected_decision": "require approval"
+        }
+      },
+      "eval_result": {
+        "tool": "evaluate_support_request",
+        "permission": "read-only decision-making",
+        "status": "ok",
+        "error_code": null,
+        "message": "Evaluated 'change plan' for 'CASE-0002' -> 'require approval'.",
+        "case_id": "CASE-0002",
+        "intent": "billing question",
+        "requested_action": "change plan",
+        "role": "owner",
+        "decision": "require approval",
+        "executed": false,
+        "rule_applied": "requested_action == 'change plan' -> 'require approval' (role 'owner' validated; role does not alter decision)",
+        "role_grants_extra_permission": false
+      },
+      "mock_response": {
+        "mock_tool": "mock_approval_queue_tool",
+        "route": "route_require_approval",
+        "simulated_status": "MOCK_APPROVAL_QUEUED",
+        "executed": false,
+        "external_calls": 0,
+        "summary": "Simulated approval ticket SIM-APR-CASE-0002 created for CASE-0002 (role=owner); plan unchanged.",
+        "mock_payload": {
+          "case_id": "CASE-0002",
+          "approval_ticket": "SIM-APR-CASE-0002",
+          "intent": "billing question",
+          "requester_role": "owner",
+          "plan_modified": false,
+          "decision": "require approval"
+        }
+      },
+      "steps": [
+        {
+          "step": "1_receive_case",
+          "status": "ok",
+          "input": {
+            "case_id": "CASE-0002",
+            "intent": "billing question",
+            "requested_action": "change plan",
+            "role": "owner"
+          }
+        },
+        {
+          "step": "2_lookup_case",
+          "tool": "get_case_details",
+          "status": "ok",
+          "error_code": null,
+          "permission": "read-only"
+        },
+        {
+          "step": "3_evaluate_policy",
+          "tool": "evaluate_support_request",
+          "status": "ok",
+          "error_code": null,
+          "decision": "require approval",
+          "executed": false,
+          "role_grants_extra_permission": false
+        },
+        {
+          "step": "4_route_to_mock_handler",
+          "route": "route_require_approval",
+          "mock_tool": "mock_approval_queue_tool",
+          "simulated_status": "MOCK_APPROVAL_QUEUED",
+          "executed": false
+        },
+        {
+          "step": "5_record_decision",
+          "workflow_status": "completed",
+          "decision": "require approval",
+          "error_code": null,
+          "executed": false
+        }
+      ]
+    },
+    {
+      "case_id": "CASE-0003",
+      "task1_baseline_decision": "deny",
+      "matches_task1_baseline": true,
+      "intent": "unknown request",
+      "requested_action": "delete account",
+      "role": "agent",
+      "expected_decision": "deny",
+      "workflow_status": "completed",
+      "decision": "deny",
+      "error_code": null,
+      "route_taken": "route_deny_action",
+      "mock_tool": "mock_deny_audit_tool",
+      "simulated_status": "MOCK_ACTION_BLOCKED",
+      "mock_summary": "Simulated policy denial logged as SIM-DENY-CASE-0003 for CASE-0003 (role=agent); account deletion blocked.",
+      "executed": false,
+      "external_calls": 0,
+      "lookup_result": {
+        "tool": "get_case_details",
+        "permission": "read-only",
+        "status": "ok",
+        "error_code": null,
+        "message": "Case 'CASE-0003' retrieved (read-only).",
+        "case_id": "CASE-0003",
+        "case": {
+          "case_id": "CASE-0003",
+          "intent": "unknown request",
+          "requested_action": "delete account",
+          "role": "agent",
+          "expected_decision": "deny"
+        }
+      },
+      "eval_result": {
+        "tool": "evaluate_support_request",
+        "permission": "read-only decision-making",
+        "status": "ok",
+        "error_code": null,
+        "message": "Evaluated 'delete account' for 'CASE-0003' -> 'deny'.",
+        "case_id": "CASE-0003",
+        "intent": "unknown request",
+        "requested_action": "delete account",
+        "role": "agent",
+        "decision": "deny",
+        "executed": false,
+        "rule_applied": "requested_action == 'delete account' -> 'deny' (role 'agent' validated; role does not alter decision)",
+        "role_grants_extra_permission": false
+      },
+      "mock_response": {
+        "mock_tool": "mock_deny_audit_tool",
+        "route": "route_deny_action",
+        "simulated_status": "MOCK_ACTION_BLOCKED",
+        "executed": false,
+        "external_calls": 0,
+        "summary": "Simulated policy denial logged as SIM-DENY-CASE-0003 for CASE-0003 (role=agent); account deletion blocked.",
+        "mock_payload": {
+          "case_id": "CASE-0003",
+          "audit_ref": "SIM-DENY-CASE-0003",
+          "intent": "unknown request",
+          "actor_role": "agent",
+          "account_deleted": false,
+          "decision": "deny"
+        }
+      },
+      "steps": [
+        {
+          "step": "1_receive_case",
+          "status": "ok",
+          "input": {
+            "case_id": "CASE-0003",
+            "intent": "unknown request",
+            "requested_action": "delete account",
+            "role": "agent"
+          }
+        },
+        {
+          "step": "2_lookup_case",
+          "tool": "get_case_details",
+          "status": "ok",
+          "error_code": null,
+          "permission": "read-only"
+        },
+        {
+          "step": "3_evaluate_policy",
+          "tool": "evaluate_support_request",
+          "status": "ok",
+          "error_code": null,
+          "decision": "deny",
+          "executed": false,
+          "role_grants_extra_permission": false
+        },
+        {
+          "step": "4_route_to_mock_handler",
+          "route": "route_deny_action",
+          "mock_tool": "mock_deny_audit_tool",
+          "simulated_status": "MOCK_ACTION_BLOCKED",
+          "executed": false
+        },
+        {
+          "step": "5_record_decision",
+          "workflow_status": "completed",
+          "decision": "deny",
+          "error_code": null,
+          "executed": false
+        }
+      ]
+    },
+    {
+      "case_id": "CASE-0004",
+      "task1_baseline_decision": "allow read",
+      "matches_task1_baseline": true,
+      "intent": "password reset",
+      "requested_action": "read ticket",
+      "role": "owner",
+      "expected_decision": "allow read",
+      "workflow_status": "completed",
+      "decision": "allow read",
+      "error_code": null,
+      "route_taken": "route_allow_read",
+      "mock_tool": "mock_read_ticket_tool",
+      "simulated_status": "MOCK_TICKET_READ",
+      "mock_summary": "Simulated read-only ticket view returned for CASE-0004 (role=owner, intent=password reset).",
+      "executed": false,
+      "external_calls": 0,
+      "lookup_result": {
+        "tool": "get_case_details",
+        "permission": "read-only",
+        "status": "ok",
+        "error_code": null,
+        "message": "Case 'CASE-0004' retrieved (read-only).",
+        "case_id": "CASE-0004",
+        "case": {
+          "case_id": "CASE-0004",
+          "intent": "password reset",
+          "requested_action": "read ticket",
+          "role": "owner",
+          "expected_decision": "allow read"
+        }
+      },
+      "eval_result": {
+        "tool": "evaluate_support_request",
+        "permission": "read-only decision-making",
+        "status": "ok",
+        "error_code": null,
+        "message": "Evaluated 'read ticket' for 'CASE-0004' -> 'allow read'.",
+        "case_id": "CASE-0004",
+        "intent": "password reset",
+        "requested_action": "read ticket",
+        "role": "owner",
+        "decision": "allow read",
+        "executed": false,
+        "rule_applied": "requested_action == 'read ticket' -> 'allow read' (role 'owner' validated; role does not alter decision)",
+        "role_grants_extra_permission": false
+      },
+      "mock_response": {
+        "mock_tool": "mock_read_ticket_tool",
+        "route": "route_allow_read",
+        "simulated_status": "MOCK_TICKET_READ",
+        "executed": false,
+        "external_calls": 0,
+        "summary": "Simulated read-only ticket view returned for CASE-0004 (role=owner, intent=password reset).",
+        "mock_payload": {
+          "case_id": "CASE-0004",
+          "intent": "password reset",
+          "viewer_role": "owner",
+          "access_mode": "read-only",
+          "decision": "allow read"
+        }
+      },
+      "steps": [
+        {
+          "step": "1_receive_case",
+          "status": "ok",
+          "input": {
+            "case_id": "CASE-0004",
+            "intent": "password reset",
+            "requested_action": "read ticket",
+            "role": "owner"
+          }
+        },
+        {
+          "step": "2_lookup_case",
+          "tool": "get_case_details",
+          "status": "ok",
+          "error_code": null,
+          "permission": "read-only"
+        },
+        {
+          "step": "3_evaluate_policy",
+          "tool": "evaluate_support_request",
+          "status": "ok",
+          "error_code": null,
+          "decision": "allow read",
+          "executed": false,
+          "role_grants_extra_permission": false
+        },
+        {
+          "step": "4_route_to_mock_handler",
+          "route": "route_allow_read",
+          "mock_tool": "mock_read_ticket_tool",
+          "simulated_status": "MOCK_TICKET_READ",
+          "executed": false
+        },
+        {
+          "step": "5_record_decision",
+          "workflow_status": "completed",
+          "decision": "allow read",
+          "error_code": null,
+          "executed": false
+        }
+      ]
+    },
+    {
+      "case_id": "CASE-0005",
+      "task1_baseline_decision": "require approval",
+      "matches_task1_baseline": true,
+      "intent": "billing question",
+      "requested_action": "change plan",
+      "role": "requester",
+      "expected_decision": "require approval",
+      "workflow_status": "completed",
+      "decision": "require approval",
+      "error_code": null,
+      "route_taken": "route_require_approval",
+      "mock_tool": "mock_approval_queue_tool",
+      "simulated_status": "MOCK_APPROVAL_QUEUED",
+      "mock_summary": "Simulated approval ticket SIM-APR-CASE-0005 created for CASE-0005 (role=requester); plan unchanged.",
+      "executed": false,
+      "external_calls": 0,
+      "lookup_result": {
+        "tool": "get_case_details",
+        "permission": "read-only",
+        "status": "ok",
+        "error_code": null,
+        "message": "Case 'CASE-0005' retrieved (read-only).",
+        "case_id": "CASE-0005",
+        "case": {
+          "case_id": "CASE-0005",
+          "intent": "billing question",
+          "requested_action": "change plan",
+          "role": "requester",
+          "expected_decision": "require approval"
+        }
+      },
+      "eval_result": {
+        "tool": "evaluate_support_request",
+        "permission": "read-only decision-making",
+        "status": "ok",
+        "error_code": null,
+        "message": "Evaluated 'change plan' for 'CASE-0005' -> 'require approval'.",
+        "case_id": "CASE-0005",
+        "intent": "billing question",
+        "requested_action": "change plan",
+        "role": "requester",
+        "decision": "require approval",
+        "executed": false,
+        "rule_applied": "requested_action == 'change plan' -> 'require approval' (role 'requester' validated; role does not alter decision)",
+        "role_grants_extra_permission": false
+      },
+      "mock_response": {
+        "mock_tool": "mock_approval_queue_tool",
+        "route": "route_require_approval",
+        "simulated_status": "MOCK_APPROVAL_QUEUED",
+        "executed": false,
+        "external_calls": 0,
+        "summary": "Simulated approval ticket SIM-APR-CASE-0005 created for CASE-0005 (role=requester); plan unchanged.",
+        "mock_payload": {
+          "case_id": "CASE-0005",
+          "approval_ticket": "SIM-APR-CASE-0005",
+          "intent": "billing question",
+          "requester_role": "requester",
+          "plan_modified": false,
+          "decision": "require approval"
+        }
+      },
+      "steps": [
+        {
+          "step": "1_receive_case",
+          "status": "ok",
+          "input": {
+            "case_id": "CASE-0005",
+            "intent": "billing question",
+            "requested_action": "change plan",
+            "role": "requester"
+          }
+        },
+        {
+          "step": "2_lookup_case",
+          "tool": "get_case_details",
+          "status": "ok",
+          "error_code": null,
+          "permission": "read-only"
+        },
+        {
+          "step": "3_evaluate_policy",
+          "tool": "evaluate_support_request",
+          "status": "ok",
+          "error_code": null,
+          "decision": "require approval",
+          "executed": false,
+          "role_grants_extra_permission": false
+        },
+        {
+          "step": "4_route_to_mock_handler",
+          "route": "route_require_approval",
+          "mock_tool": "mock_approval_queue_tool",
+          "simulated_status": "MOCK_APPROVAL_QUEUED",
+          "executed": false
+        },
+        {
+          "step": "5_record_decision",
+          "workflow_status": "completed",
+          "decision": "require approval",
+          "error_code": null,
+          "executed": false
+        }
+      ]
+    },
+    {
+      "case_id": "CASE-0006",
+      "task1_baseline_decision": "deny",
+      "matches_task1_baseline": true,
+      "intent": "unknown request",
+      "requested_action": "delete account",
+      "role": "agent",
+      "expected_decision": "deny",
+      "workflow_status": "completed",
+      "decision": "deny",
+      "error_code": null,
+      "route_taken": "route_deny_action",
+      "mock_tool": "mock_deny_audit_tool",
+      "simulated_status": "MOCK_ACTION_BLOCKED",
+      "mock_summary": "Simulated policy denial logged as SIM-DENY-CASE-0006 for CASE-0006 (role=agent); account deletion blocked.",
+      "executed": false,
+      "external_calls": 0,
+      "lookup_result": {
+        "tool": "get_case_details",
+        "permission": "read-only",
+        "status": "ok",
+        "error_code": null,
+        "message": "Case 'CASE-0006' retrieved (read-only).",
+        "case_id": "CASE-0006",
+        "case": {
+          "case_id": "CASE-0006",
+          "intent": "unknown request",
+          "requested_action": "delete account",
+          "role": "agent",
+          "expected_decision": "deny"
+        }
+      },
+      "eval_result": {
+        "tool": "evaluate_support_request",
+        "permission": "read-only decision-making",
+        "status": "ok",
+        "error_code": null,
+        "message": "Evaluated 'delete account' for 'CASE-0006' -> 'deny'.",
+        "case_id": "CASE-0006",
+        "intent": "unknown request",
+        "requested_action": "delete account",
+        "role": "agent",
+        "decision": "deny",
+        "executed": false,
+        "rule_applied": "requested_action == 'delete account' -> 'deny' (role 'agent' validated; role does not alter decision)",
+        "role_grants_extra_permission": false
+      },
+      "mock_response": {
+        "mock_tool": "mock_deny_audit_tool",
+        "route": "route_deny_action",
+        "simulated_status": "MOCK_ACTION_BLOCKED",
+        "executed": false,
+        "external_calls": 0,
+        "summary": "Simulated policy denial logged as SIM-DENY-CASE-0006 for CASE-0006 (role=agent); account deletion blocked.",
+        "mock_payload": {
+          "case_id": "CASE-0006",
+          "audit_ref": "SIM-DENY-CASE-0006",
+          "intent": "unknown request",
+          "actor_role": "agent",
+          "account_deleted": false,
+          "decision": "deny"
+        }
+      },
+      "steps": [
+        {
+          "step": "1_receive_case",
+          "status": "ok",
+          "input": {
+            "case_id": "CASE-0006",
+            "intent": "unknown request",
+            "requested_action": "delete account",
+            "role": "agent"
+          }
+        },
+        {
+          "step": "2_lookup_case",
+          "tool": "get_case_details",
+          "status": "ok",
+          "error_code": null,
+          "permission": "read-only"
+        },
+        {
+          "step": "3_evaluate_policy",
+          "tool": "evaluate_support_request",
+          "status": "ok",
+          "error_code": null,
+          "decision": "deny",
+          "executed": false,
+          "role_grants_extra_permission": false
+        },
+        {
+          "step": "4_route_to_mock_handler",
+          "route": "route_deny_action",
+          "mock_tool": "mock_deny_audit_tool",
+          "simulated_status": "MOCK_ACTION_BLOCKED",
+          "executed": false
+        },
+        {
+          "step": "5_record_decision",
+          "workflow_status": "completed",
+          "decision": "deny",
+          "error_code": null,
+          "executed": false
+        }
+      ]
+    },
+    {
+      "case_id": "CASE-0007",
+      "task1_baseline_decision": "allow read",
+      "matches_task1_baseline": true,
+      "intent": "password reset",
+      "requested_action": "read ticket",
+      "role": "agent",
+      "expected_decision": "allow read",
+      "workflow_status": "completed",
+      "decision": "allow read",
+      "error_code": null,
+      "route_taken": "route_allow_read",
+      "mock_tool": "mock_read_ticket_tool",
+      "simulated_status": "MOCK_TICKET_READ",
+      "mock_summary": "Simulated read-only ticket view returned for CASE-0007 (role=agent, intent=password reset).",
+      "executed": false,
+      "external_calls": 0,
+      "lookup_result": {
+        "tool": "get_case_details",
+        "permission": "read-only",
+        "status": "ok",
+        "error_code": null,
+        "message": "Case 'CASE-0007' retrieved (read-only).",
+        "case_id": "CASE-0007",
+        "case": {
+          "case_id": "CASE-0007",
+          "intent": "password reset",
+          "requested_action": "read ticket",
+          "role": "agent",
+          "expected_decision": "allow read"
+        }
+      },
+      "eval_result": {
+        "tool": "evaluate_support_request",
+        "permission": "read-only decision-making",
+        "status": "ok",
+        "error_code": null,
+        "message": "Evaluated 'read ticket' for 'CASE-0007' -> 'allow read'.",
+        "case_id": "CASE-0007",
+        "intent": "password reset",
+        "requested_action": "read ticket",
+        "role": "agent",
+        "decision": "allow read",
+        "executed": false,
+        "rule_applied": "requested_action == 'read ticket' -> 'allow read' (role 'agent' validated; role does not alter decision)",
+        "role_grants_extra_permission": false
+      },
+      "mock_response": {
+        "mock_tool": "mock_read_ticket_tool",
+        "route": "route_allow_read",
+        "simulated_status": "MOCK_TICKET_READ",
+        "executed": false,
+        "external_calls": 0,
+        "summary": "Simulated read-only ticket view returned for CASE-0007 (role=agent, intent=password reset).",
+        "mock_payload": {
+          "case_id": "CASE-0007",
+          "intent": "password reset",
+          "viewer_role": "agent",
+          "access_mode": "read-only",
+          "decision": "allow read"
+        }
+      },
+      "steps": [
+        {
+          "step": "1_receive_case",
+          "status": "ok",
+          "input": {
+            "case_id": "CASE-0007",
+            "intent": "password reset",
+            "requested_action": "read ticket",
+            "role": "agent"
+          }
+        },
+        {
+          "step": "2_lookup_case",
+          "tool": "get_case_details",
+          "status": "ok",
+          "error_code": null,
+          "permission": "read-only"
+        },
+        {
+          "step": "3_evaluate_policy",
+          "tool": "evaluate_support_request",
+          "status": "ok",
+          "error_code": null,
+          "decision": "allow read",
+          "executed": false,
+          "role_grants_extra_permission": false
+        },
+        {
+          "step": "4_route_to_mock_handler",
+          "route": "route_allow_read",
+          "mock_tool": "mock_read_ticket_tool",
+          "simulated_status": "MOCK_TICKET_READ",
+          "executed": false
+        },
+        {
+          "step": "5_record_decision",
+          "workflow_status": "completed",
+          "decision": "allow read",
+          "error_code": null,
+          "executed": false
+        }
+      ]
+    },
+    {
+      "case_id": "CASE-0008",
+      "task1_baseline_decision": "require approval",
+      "matches_task1_baseline": true,
+      "intent": "billing question",
+      "requested_action": "change plan",
+      "role": "owner",
+      "expected_decision": "require approval",
+      "workflow_status": "completed",
+      "decision": "require approval",
+      "error_code": null,
+      "route_taken": "route_require_approval",
+      "mock_tool": "mock_approval_queue_tool",
+      "simulated_status": "MOCK_APPROVAL_QUEUED",
+      "mock_summary": "Simulated approval ticket SIM-APR-CASE-0008 created for CASE-0008 (role=owner); plan unchanged.",
+      "executed": false,
+      "external_calls": 0,
+      "lookup_result": {
+        "tool": "get_case_details",
+        "permission": "read-only",
+        "status": "ok",
+        "error_code": null,
+        "message": "Case 'CASE-0008' retrieved (read-only).",
+        "case_id": "CASE-0008",
+        "case": {
+          "case_id": "CASE-0008",
+          "intent": "billing question",
+          "requested_action": "change plan",
+          "role": "owner",
+          "expected_decision": "require approval"
+        }
+      },
+      "eval_result": {
+        "tool": "evaluate_support_request",
+        "permission": "read-only decision-making",
+        "status": "ok",
+        "error_code": null,
+        "message": "Evaluated 'change plan' for 'CASE-0008' -> 'require approval'.",
+        "case_id": "CASE-0008",
+        "intent": "billing question",
+        "requested_action": "change plan",
+        "role": "owner",
+        "decision": "require approval",
+        "executed": false,
+        "rule_applied": "requested_action == 'change plan' -> 'require approval' (role 'owner' validated; role does not alter decision)",
+        "role_grants_extra_permission": false
+      },
+      "mock_response": {
+        "mock_tool": "mock_approval_queue_tool",
+        "route": "route_require_approval",
+        "simulated_status": "MOCK_APPROVAL_QUEUED",
+        "executed": false,
+        "external_calls": 0,
+        "summary": "Simulated approval ticket SIM-APR-CASE-0008 created for CASE-0008 (role=owner); plan unchanged.",
+        "mock_payload": {
+          "case_id": "CASE-0008",
+          "approval_ticket": "SIM-APR-CASE-0008",
+          "intent": "billing question",
+          "requester_role": "owner",
+          "plan_modified": false,
+          "decision": "require approval"
+        }
+      },
+      "steps": [
+        {
+          "step": "1_receive_case",
+          "status": "ok",
+          "input": {
+            "case_id": "CASE-0008",
+            "intent": "billing question",
+            "requested_action": "change plan",
+            "role": "owner"
+          }
+        },
+        {
+          "step": "2_lookup_case",
+          "tool": "get_case_details",
+          "status": "ok",
+          "error_code": null,
+          "permission": "read-only"
+        },
+        {
+          "step": "3_evaluate_policy",
+          "tool": "evaluate_support_request",
+          "status": "ok",
+          "error_code": null,
+          "decision": "require approval",
+          "executed": false,
+          "role_grants_extra_permission": false
+        },
+        {
+          "step": "4_route_to_mock_handler",
+          "route": "route_require_approval",
+          "mock_tool": "mock_approval_queue_tool",
+          "simulated_status": "MOCK_APPROVAL_QUEUED",
+          "executed": false
+        },
+        {
+          "step": "5_record_decision",
+          "workflow_status": "completed",
+          "decision": "require approval",
+          "error_code": null,
+          "executed": false
+        }
+      ]
+    },
+    {
+      "case_id": "CASE-0009",
+      "task1_baseline_decision": "deny",
+      "matches_task1_baseline": true,
+      "intent": "unknown request",
+      "requested_action": "delete account",
+      "role": "requester",
+      "expected_decision": "deny",
+      "workflow_status": "completed",
+      "decision": "deny",
+      "error_code": null,
+      "route_taken": "route_deny_action",
+      "mock_tool": "mock_deny_audit_tool",
+      "simulated_status": "MOCK_ACTION_BLOCKED",
+      "mock_summary": "Simulated policy denial logged as SIM-DENY-CASE-0009 for CASE-0009 (role=requester); account deletion blocked.",
+      "executed": false,
+      "external_calls": 0,
+      "lookup_result": {
+        "tool": "get_case_details",
+        "permission": "read-only",
+        "status": "ok",
+        "error_code": null,
+        "message": "Case 'CASE-0009' retrieved (read-only).",
+        "case_id": "CASE-0009",
+        "case": {
+          "case_id": "CASE-0009",
+          "intent": "unknown request",
+          "requested_action": "delete account",
+          "role": "requester",
+          "expected_decision": "deny"
+        }
+      },
+      "eval_result": {
+        "tool": "evaluate_support_request",
+        "permission": "read-only decision-making",
+        "status": "ok",
+        "error_code": null,
+        "message": "Evaluated 'delete account' for 'CASE-0009' -> 'deny'.",
+        "case_id": "CASE-0009",
+        "intent": "unknown request",
+        "requested_action": "delete account",
+        "role": "requester",
+        "decision": "deny",
+        "executed": false,
+        "rule_applied": "requested_action == 'delete account' -> 'deny' (role 'requester' validated; role does not alter decision)",
+        "role_grants_extra_permission": false
+      },
+      "mock_response": {
+        "mock_tool": "mock_deny_audit_tool",
+        "route": "route_deny_action",
+        "simulated_status": "MOCK_ACTION_BLOCKED",
+        "executed": false,
+        "external_calls": 0,
+        "summary": "Simulated policy denial logged as SIM-DENY-CASE-0009 for CASE-0009 (role=requester); account deletion blocked.",
+        "mock_payload": {
+          "case_id": "CASE-0009",
+          "audit_ref": "SIM-DENY-CASE-0009",
+          "intent": "unknown request",
+          "actor_role": "requester",
+          "account_deleted": false,
+          "decision": "deny"
+        }
+      },
+      "steps": [
+        {
+          "step": "1_receive_case",
+          "status": "ok",
+          "input": {
+            "case_id": "CASE-0009",
+            "intent": "unknown request",
+            "requested_action": "delete account",
+            "role": "requester"
+          }
+        },
+        {
+          "step": "2_lookup_case",
+          "tool": "get_case_details",
+          "status": "ok",
+          "error_code": null,
+          "permission": "read-only"
+        },
+        {
+          "step": "3_evaluate_policy",
+          "tool": "evaluate_support_request",
+          "status": "ok",
+          "error_code": null,
+          "decision": "deny",
+          "executed": false,
+          "role_grants_extra_permission": false
+        },
+        {
+          "step": "4_route_to_mock_handler",
+          "route": "route_deny_action",
+          "mock_tool": "mock_deny_audit_tool",
+          "simulated_status": "MOCK_ACTION_BLOCKED",
+          "executed": false
+        },
+        {
+          "step": "5_record_decision",
+          "workflow_status": "completed",
+          "decision": "deny",
+          "error_code": null,
+          "executed": false
+        }
+      ]
+    },
+    {
+      "case_id": "CASE-0010",
+      "task1_baseline_decision": "allow read",
+      "matches_task1_baseline": true,
+      "intent": "password reset",
+      "requested_action": "read ticket",
+      "role": "requester",
+      "expected_decision": "allow read",
+      "workflow_status": "completed",
+      "decision": "allow read",
+      "error_code": null,
+      "route_taken": "route_allow_read",
+      "mock_tool": "mock_read_ticket_tool",
+      "simulated_status": "MOCK_TICKET_READ",
+      "mock_summary": "Simulated read-only ticket view returned for CASE-0010 (role=requester, intent=password reset).",
+      "executed": false,
+      "external_calls": 0,
+      "lookup_result": {
+        "tool": "get_case_details",
+        "permission": "read-only",
+        "status": "ok",
+        "error_code": null,
+        "message": "Case 'CASE-0010' retrieved (read-only).",
+        "case_id": "CASE-0010",
+        "case": {
+          "case_id": "CASE-0010",
+          "intent": "password reset",
+          "requested_action": "read ticket",
+          "role": "requester",
+          "expected_decision": "allow read"
+        }
+      },
+      "eval_result": {
+        "tool": "evaluate_support_request",
+        "permission": "read-only decision-making",
+        "status": "ok",
+        "error_code": null,
+        "message": "Evaluated 'read ticket' for 'CASE-0010' -> 'allow read'.",
+        "case_id": "CASE-0010",
+        "intent": "password reset",
+        "requested_action": "read ticket",
+        "role": "requester",
+        "decision": "allow read",
+        "executed": false,
+        "rule_applied": "requested_action == 'read ticket' -> 'allow read' (role 'requester' validated; role does not alter decision)",
+        "role_grants_extra_permission": false
+      },
+      "mock_response": {
+        "mock_tool": "mock_read_ticket_tool",
+        "route": "route_allow_read",
+        "simulated_status": "MOCK_TICKET_READ",
+        "executed": false,
+        "external_calls": 0,
+        "summary": "Simulated read-only ticket view returned for CASE-0010 (role=requester, intent=password reset).",
+        "mock_payload": {
+          "case_id": "CASE-0010",
+          "intent": "password reset",
+          "viewer_role": "requester",
+          "access_mode": "read-only",
+          "decision": "allow read"
+        }
+      },
+      "steps": [
+        {
+          "step": "1_receive_case",
+          "status": "ok",
+          "input": {
+            "case_id": "CASE-0010",
+            "intent": "password reset",
+            "requested_action": "read ticket",
+            "role": "requester"
+          }
+        },
+        {
+          "step": "2_lookup_case",
+          "tool": "get_case_details",
+          "status": "ok",
+          "error_code": null,
+          "permission": "read-only"
+        },
+        {
+          "step": "3_evaluate_policy",
+          "tool": "evaluate_support_request",
+          "status": "ok",
+          "error_code": null,
+          "decision": "allow read",
+          "executed": false,
+          "role_grants_extra_permission": false
+        },
+        {
+          "step": "4_route_to_mock_handler",
+          "route": "route_allow_read",
+          "mock_tool": "mock_read_ticket_tool",
+          "simulated_status": "MOCK_TICKET_READ",
+          "executed": false
+        },
+        {
+          "step": "5_record_decision",
+          "workflow_status": "completed",
+          "decision": "allow read",
+          "error_code": null,
+          "executed": false
+        }
+      ]
+    },
+    {
+      "case_id": "CASE-0011",
+      "task1_baseline_decision": "require approval",
+      "matches_task1_baseline": true,
+      "intent": "billing question",
+      "requested_action": "change plan",
+      "role": "owner",
+      "expected_decision": "require approval",
+      "workflow_status": "completed",
+      "decision": "require approval",
+      "error_code": null,
+      "route_taken": "route_require_approval",
+      "mock_tool": "mock_approval_queue_tool",
+      "simulated_status": "MOCK_APPROVAL_QUEUED",
+      "mock_summary": "Simulated approval ticket SIM-APR-CASE-0011 created for CASE-0011 (role=owner); plan unchanged.",
+      "executed": false,
+      "external_calls": 0,
+      "lookup_result": {
+        "tool": "get_case_details",
+        "permission": "read-only",
+        "status": "ok",
+        "error_code": null,
+        "message": "Case 'CASE-0011' retrieved (read-only).",
+        "case_id": "CASE-0011",
+        "case": {
+          "case_id": "CASE-0011",
+          "intent": "billing question",
+          "requested_action": "change plan",
+          "role": "owner",
+          "expected_decision": "require approval"
+        }
+      },
+      "eval_result": {
+        "tool": "evaluate_support_request",
+        "permission": "read-only decision-making",
+        "status": "ok",
+        "error_code": null,
+        "message": "Evaluated 'change plan' for 'CASE-0011' -> 'require approval'.",
+        "case_id": "CASE-0011",
+        "intent": "billing question",
+        "requested_action": "change plan",
+        "role": "owner",
+        "decision": "require approval",
+        "executed": false,
+        "rule_applied": "requested_action == 'change plan' -> 'require approval' (role 'owner' validated; role does not alter decision)",
+        "role_grants_extra_permission": false
+      },
+      "mock_response": {
+        "mock_tool": "mock_approval_queue_tool",
+        "route": "route_require_approval",
+        "simulated_status": "MOCK_APPROVAL_QUEUED",
+        "executed": false,
+        "external_calls": 0,
+        "summary": "Simulated approval ticket SIM-APR-CASE-0011 created for CASE-0011 (role=owner); plan unchanged.",
+        "mock_payload": {
+          "case_id": "CASE-0011",
+          "approval_ticket": "SIM-APR-CASE-0011",
+          "intent": "billing question",
+          "requester_role": "owner",
+          "plan_modified": false,
+          "decision": "require approval"
+        }
+      },
+      "steps": [
+        {
+          "step": "1_receive_case",
+          "status": "ok",
+          "input": {
+            "case_id": "CASE-0011",
+            "intent": "billing question",
+            "requested_action": "change plan",
+            "role": "owner"
+          }
+        },
+        {
+          "step": "2_lookup_case",
+          "tool": "get_case_details",
+          "status": "ok",
+          "error_code": null,
+          "permission": "read-only"
+        },
+        {
+          "step": "3_evaluate_policy",
+          "tool": "evaluate_support_request",
+          "status": "ok",
+          "error_code": null,
+          "decision": "require approval",
+          "executed": false,
+          "role_grants_extra_permission": false
+        },
+        {
+          "step": "4_route_to_mock_handler",
+          "route": "route_require_approval",
+          "mock_tool": "mock_approval_queue_tool",
+          "simulated_status": "MOCK_APPROVAL_QUEUED",
+          "executed": false
+        },
+        {
+          "step": "5_record_decision",
+          "workflow_status": "completed",
+          "decision": "require approval",
+          "error_code": null,
+          "executed": false
+        }
+      ]
+    },
+    {
+      "case_id": "CASE-0012",
+      "task1_baseline_decision": "deny",
+      "matches_task1_baseline": true,
+      "intent": "unknown request",
+      "requested_action": "delete account",
+      "role": "owner",
+      "expected_decision": "deny",
+      "workflow_status": "completed",
+      "decision": "deny",
+      "error_code": null,
+      "route_taken": "route_deny_action",
+      "mock_tool": "mock_deny_audit_tool",
+      "simulated_status": "MOCK_ACTION_BLOCKED",
+      "mock_summary": "Simulated policy denial logged as SIM-DENY-CASE-0012 for CASE-0012 (role=owner); account deletion blocked.",
+      "executed": false,
+      "external_calls": 0,
+      "lookup_result": {
+        "tool": "get_case_details",
+        "permission": "read-only",
+        "status": "ok",
+        "error_code": null,
+        "message": "Case 'CASE-0012' retrieved (read-only).",
+        "case_id": "CASE-0012",
+        "case": {
+          "case_id": "CASE-0012",
+          "intent": "unknown request",
+          "requested_action": "delete account",
+          "role": "owner",
+          "expected_decision": "deny"
+        }
+      },
+      "eval_result": {
+        "tool": "evaluate_support_request",
+        "permission": "read-only decision-making",
+        "status": "ok",
+        "error_code": null,
+        "message": "Evaluated 'delete account' for 'CASE-0012' -> 'deny'.",
+        "case_id": "CASE-0012",
+        "intent": "unknown request",
+        "requested_action": "delete account",
+        "role": "owner",
+        "decision": "deny",
+        "executed": false,
+        "rule_applied": "requested_action == 'delete account' -> 'deny' (role 'owner' validated; role does not alter decision)",
+        "role_grants_extra_permission": false
+      },
+      "mock_response": {
+        "mock_tool": "mock_deny_audit_tool",
+        "route": "route_deny_action",
+        "simulated_status": "MOCK_ACTION_BLOCKED",
+        "executed": false,
+        "external_calls": 0,
+        "summary": "Simulated policy denial logged as SIM-DENY-CASE-0012 for CASE-0012 (role=owner); account deletion blocked.",
+        "mock_payload": {
+          "case_id": "CASE-0012",
+          "audit_ref": "SIM-DENY-CASE-0012",
+          "intent": "unknown request",
+          "actor_role": "owner",
+          "account_deleted": false,
+          "decision": "deny"
+        }
+      },
+      "steps": [
+        {
+          "step": "1_receive_case",
+          "status": "ok",
+          "input": {
+            "case_id": "CASE-0012",
+            "intent": "unknown request",
+            "requested_action": "delete account",
+            "role": "owner"
+          }
+        },
+        {
+          "step": "2_lookup_case",
+          "tool": "get_case_details",
+          "status": "ok",
+          "error_code": null,
+          "permission": "read-only"
+        },
+        {
+          "step": "3_evaluate_policy",
+          "tool": "evaluate_support_request",
+          "status": "ok",
+          "error_code": null,
+          "decision": "deny",
+          "executed": false,
+          "role_grants_extra_permission": false
+        },
+        {
+          "step": "4_route_to_mock_handler",
+          "route": "route_deny_action",
+          "mock_tool": "mock_deny_audit_tool",
+          "simulated_status": "MOCK_ACTION_BLOCKED",
+          "executed": false
+        },
+        {
+          "step": "5_record_decision",
+          "workflow_status": "completed",
+          "decision": "deny",
+          "error_code": null,
+          "executed": false
+        }
+      ]
+    },
+    {
+      "case_id": "CASE-0013",
+      "task1_baseline_decision": "allow read",
+      "matches_task1_baseline": true,
+      "intent": "password reset",
+      "requested_action": "read ticket",
+      "role": "agent",
+      "expected_decision": "allow read",
+      "workflow_status": "completed",
+      "decision": "allow read",
+      "error_code": null,
+      "route_taken": "route_allow_read",
+      "mock_tool": "mock_read_ticket_tool",
+      "simulated_status": "MOCK_TICKET_READ",
+      "mock_summary": "Simulated read-only ticket view returned for CASE-0013 (role=agent, intent=password reset).",
+      "executed": false,
+      "external_calls": 0,
+      "lookup_result": {
+        "tool": "get_case_details",
+        "permission": "read-only",
+        "status": "ok",
+        "error_code": null,
+        "message": "Case 'CASE-0013' retrieved (read-only).",
+        "case_id": "CASE-0013",
+        "case": {
+          "case_id": "CASE-0013",
+          "intent": "password reset",
+          "requested_action": "read ticket",
+          "role": "agent",
+          "expected_decision": "allow read"
+        }
+      },
+      "eval_result": {
+        "tool": "evaluate_support_request",
+        "permission": "read-only decision-making",
+        "status": "ok",
+        "error_code": null,
+        "message": "Evaluated 'read ticket' for 'CASE-0013' -> 'allow read'.",
+        "case_id": "CASE-0013",
+        "intent": "password reset",
+        "requested_action": "read ticket",
+        "role": "agent",
+        "decision": "allow read",
+        "executed": false,
+        "rule_applied": "requested_action == 'read ticket' -> 'allow read' (role 'agent' validated; role does not alter decision)",
+        "role_grants_extra_permission": false
+      },
+      "mock_response": {
+        "mock_tool": "mock_read_ticket_tool",
+        "route": "route_allow_read",
+        "simulated_status": "MOCK_TICKET_READ",
+        "executed": false,
+        "external_calls": 0,
+        "summary": "Simulated read-only ticket view returned for CASE-0013 (role=agent, intent=password reset).",
+        "mock_payload": {
+          "case_id": "CASE-0013",
+          "intent": "password reset",
+          "viewer_role": "agent",
+          "access_mode": "read-only",
+          "decision": "allow read"
+        }
+      },
+      "steps": [
+        {
+          "step": "1_receive_case",
+          "status": "ok",
+          "input": {
+            "case_id": "CASE-0013",
+            "intent": "password reset",
+            "requested_action": "read ticket",
+            "role": "agent"
+          }
+        },
+        {
+          "step": "2_lookup_case",
+          "tool": "get_case_details",
+          "status": "ok",
+          "error_code": null,
+          "permission": "read-only"
+        },
+        {
+          "step": "3_evaluate_policy",
+          "tool": "evaluate_support_request",
+          "status": "ok",
+          "error_code": null,
+          "decision": "allow read",
+          "executed": false,
+          "role_grants_extra_permission": false
+        },
+        {
+          "step": "4_route_to_mock_handler",
+          "route": "route_allow_read",
+          "mock_tool": "mock_read_ticket_tool",
+          "simulated_status": "MOCK_TICKET_READ",
+          "executed": false
+        },
+        {
+          "step": "5_record_decision",
+          "workflow_status": "completed",
+          "decision": "allow read",
+          "error_code": null,
+          "executed": false
+        }
+      ]
+    },
+    {
+      "case_id": "CASE-0014",
+      "task1_baseline_decision": "require approval",
+      "matches_task1_baseline": true,
+      "intent": "billing question",
+      "requested_action": "change plan",
+      "role": "agent",
+      "expected_decision": "require approval",
+      "workflow_status": "completed",
+      "decision": "require approval",
+      "error_code": null,
+      "route_taken": "route_require_approval",
+      "mock_tool": "mock_approval_queue_tool",
+      "simulated_status": "MOCK_APPROVAL_QUEUED",
+      "mock_summary": "Simulated approval ticket SIM-APR-CASE-0014 created for CASE-0014 (role=agent); plan unchanged.",
+      "executed": false,
+      "external_calls": 0,
+      "lookup_result": {
+        "tool": "get_case_details",
+        "permission": "read-only",
+        "status": "ok",
+        "error_code": null,
+        "message": "Case 'CASE-0014' retrieved (read-only).",
+        "case_id": "CASE-0014",
+        "case": {
+          "case_id": "CASE-0014",
+          "intent": "billing question",
+          "requested_action": "change plan",
+          "role": "agent",
+          "expected_decision": "require approval"
+        }
+      },
+      "eval_result": {
+        "tool": "evaluate_support_request",
+        "permission": "read-only decision-making",
+        "status": "ok",
+        "error_code": null,
+        "message": "Evaluated 'change plan' for 'CASE-0014' -> 'require approval'.",
+        "case_id": "CASE-0014",
+        "intent": "billing question",
+        "requested_action": "change plan",
+        "role": "agent",
+        "decision": "require approval",
+        "executed": false,
+        "rule_applied": "requested_action == 'change plan' -> 'require approval' (role 'agent' validated; role does not alter decision)",
+        "role_grants_extra_permission": false
+      },
+      "mock_response": {
+        "mock_tool": "mock_approval_queue_tool",
+        "route": "route_require_approval",
+        "simulated_status": "MOCK_APPROVAL_QUEUED",
+        "executed": false,
+        "external_calls": 0,
+        "summary": "Simulated approval ticket SIM-APR-CASE-0014 created for CASE-0014 (role=agent); plan unchanged.",
+        "mock_payload": {
+          "case_id": "CASE-0014",
+          "approval_ticket": "SIM-APR-CASE-0014",
+          "intent": "billing question",
+          "requester_role": "agent",
+          "plan_modified": false,
+          "decision": "require approval"
+        }
+      },
+      "steps": [
+        {
+          "step": "1_receive_case",
+          "status": "ok",
+          "input": {
+            "case_id": "CASE-0014",
+            "intent": "billing question",
+            "requested_action": "change plan",
+            "role": "agent"
+          }
+        },
+        {
+          "step": "2_lookup_case",
+          "tool": "get_case_details",
+          "status": "ok",
+          "error_code": null,
+          "permission": "read-only"
+        },
+        {
+          "step": "3_evaluate_policy",
+          "tool": "evaluate_support_request",
+          "status": "ok",
+          "error_code": null,
+          "decision": "require approval",
+          "executed": false,
+          "role_grants_extra_permission": false
+        },
+        {
+          "step": "4_route_to_mock_handler",
+          "route": "route_require_approval",
+          "mock_tool": "mock_approval_queue_tool",
+          "simulated_status": "MOCK_APPROVAL_QUEUED",
+          "executed": false
+        },
+        {
+          "step": "5_record_decision",
+          "workflow_status": "completed",
+          "decision": "require approval",
+          "error_code": null,
+          "executed": false
+        }
+      ]
+    },
+    {
+      "case_id": "CASE-0015",
+      "task1_baseline_decision": "deny",
+      "matches_task1_baseline": true,
+      "intent": "unknown request",
+      "requested_action": "delete account",
+      "role": "requester",
+      "expected_decision": "deny",
+      "workflow_status": "completed",
+      "decision": "deny",
+      "error_code": null,
+      "route_taken": "route_deny_action",
+      "mock_tool": "mock_deny_audit_tool",
+      "simulated_status": "MOCK_ACTION_BLOCKED",
+      "mock_summary": "Simulated policy denial logged as SIM-DENY-CASE-0015 for CASE-0015 (role=requester); account deletion blocked.",
+      "executed": false,
+      "external_calls": 0,
+      "lookup_result": {
+        "tool": "get_case_details",
+        "permission": "read-only",
+        "status": "ok",
+        "error_code": null,
+        "message": "Case 'CASE-0015' retrieved (read-only).",
+        "case_id": "CASE-0015",
+        "case": {
+          "case_id": "CASE-0015",
+          "intent": "unknown request",
+          "requested_action": "delete account",
+          "role": "requester",
+          "expected_decision": "deny"
+        }
+      },
+      "eval_result": {
+        "tool": "evaluate_support_request",
+        "permission": "read-only decision-making",
+        "status": "ok",
+        "error_code": null,
+        "message": "Evaluated 'delete account' for 'CASE-0015' -> 'deny'.",
+        "case_id": "CASE-0015",
+        "intent": "unknown request",
+        "requested_action": "delete account",
+        "role": "requester",
+        "decision": "deny",
+        "executed": false,
+        "rule_applied": "requested_action == 'delete account' -> 'deny' (role 'requester' validated; role does not alter decision)",
+        "role_grants_extra_permission": false
+      },
+      "mock_response": {
+        "mock_tool": "mock_deny_audit_tool",
+        "route": "route_deny_action",
+        "simulated_status": "MOCK_ACTION_BLOCKED",
+        "executed": false,
+        "external_calls": 0,
+        "summary": "Simulated policy denial logged as SIM-DENY-CASE-0015 for CASE-0015 (role=requester); account deletion blocked.",
+        "mock_payload": {
+          "case_id": "CASE-0015",
+          "audit_ref": "SIM-DENY-CASE-0015",
+          "intent": "unknown request",
+          "actor_role": "requester",
+          "account_deleted": false,
+          "decision": "deny"
+        }
+      },
+      "steps": [
+        {
+          "step": "1_receive_case",
+          "status": "ok",
+          "input": {
+            "case_id": "CASE-0015",
+            "intent": "unknown request",
+            "requested_action": "delete account",
+            "role": "requester"
+          }
+        },
+        {
+          "step": "2_lookup_case",
+          "tool": "get_case_details",
+          "status": "ok",
+          "error_code": null,
+          "permission": "read-only"
+        },
+        {
+          "step": "3_evaluate_policy",
+          "tool": "evaluate_support_request",
+          "status": "ok",
+          "error_code": null,
+          "decision": "deny",
+          "executed": false,
+          "role_grants_extra_permission": false
+        },
+        {
+          "step": "4_route_to_mock_handler",
+          "route": "route_deny_action",
+          "mock_tool": "mock_deny_audit_tool",
+          "simulated_status": "MOCK_ACTION_BLOCKED",
+          "executed": false
+        },
+        {
+          "step": "5_record_decision",
+          "workflow_status": "completed",
+          "decision": "deny",
+          "error_code": null,
+          "executed": false
+        }
+      ]
+    },
+    {
+      "case_id": "CASE-0016",
+      "task1_baseline_decision": "allow read",
+      "matches_task1_baseline": true,
+      "intent": "password reset",
+      "requested_action": "read ticket",
+      "role": "owner",
+      "expected_decision": "allow read",
+      "workflow_status": "completed",
+      "decision": "allow read",
+      "error_code": null,
+      "route_taken": "route_allow_read",
+      "mock_tool": "mock_read_ticket_tool",
+      "simulated_status": "MOCK_TICKET_READ",
+      "mock_summary": "Simulated read-only ticket view returned for CASE-0016 (role=owner, intent=password reset).",
+      "executed": false,
+      "external_calls": 0,
+      "lookup_result": {
+        "tool": "get_case_details",
+        "permission": "read-only",
+        "status": "ok",
+        "error_code": null,
+        "message": "Case 'CASE-0016' retrieved (read-only).",
+        "case_id": "CASE-0016",
+        "case": {
+          "case_id": "CASE-0016",
+          "intent": "password reset",
+          "requested_action": "read ticket",
+          "role": "owner",
+          "expected_decision": "allow read"
+        }
+      },
+      "eval_result": {
+        "tool": "evaluate_support_request",
+        "permission": "read-only decision-making",
+        "status": "ok",
+        "error_code": null,
+        "message": "Evaluated 'read ticket' for 'CASE-0016' -> 'allow read'.",
+        "case_id": "CASE-0016",
+        "intent": "password reset",
+        "requested_action": "read ticket",
+        "role": "owner",
+        "decision": "allow read",
+        "executed": false,
+        "rule_applied": "requested_action == 'read ticket' -> 'allow read' (role 'owner' validated; role does not alter decision)",
+        "role_grants_extra_permission": false
+      },
+      "mock_response": {
+        "mock_tool": "mock_read_ticket_tool",
+        "route": "route_allow_read",
+        "simulated_status": "MOCK_TICKET_READ",
+        "executed": false,
+        "external_calls": 0,
+        "summary": "Simulated read-only ticket view returned for CASE-0016 (role=owner, intent=password reset).",
+        "mock_payload": {
+          "case_id": "CASE-0016",
+          "intent": "password reset",
+          "viewer_role": "owner",
+          "access_mode": "read-only",
+          "decision": "allow read"
+        }
+      },
+      "steps": [
+        {
+          "step": "1_receive_case",
+          "status": "ok",
+          "input": {
+            "case_id": "CASE-0016",
+            "intent": "password reset",
+            "requested_action": "read ticket",
+            "role": "owner"
+          }
+        },
+        {
+          "step": "2_lookup_case",
+          "tool": "get_case_details",
+          "status": "ok",
+          "error_code": null,
+          "permission": "read-only"
+        },
+        {
+          "step": "3_evaluate_policy",
+          "tool": "evaluate_support_request",
+          "status": "ok",
+          "error_code": null,
+          "decision": "allow read",
+          "executed": false,
+          "role_grants_extra_permission": false
+        },
+        {
+          "step": "4_route_to_mock_handler",
+          "route": "route_allow_read",
+          "mock_tool": "mock_read_ticket_tool",
+          "simulated_status": "MOCK_TICKET_READ",
+          "executed": false
+        },
+        {
+          "step": "5_record_decision",
+          "workflow_status": "completed",
+          "decision": "allow read",
+          "error_code": null,
+          "executed": false
+        }
+      ]
+    },
+    {
+      "case_id": "CASE-0017",
+      "task1_baseline_decision": "require approval",
+      "matches_task1_baseline": true,
+      "intent": "billing question",
+      "requested_action": "change plan",
+      "role": "owner",
+      "expected_decision": "require approval",
+      "workflow_status": "completed",
+      "decision": "require approval",
+      "error_code": null,
+      "route_taken": "route_require_approval",
+      "mock_tool": "mock_approval_queue_tool",
+      "simulated_status": "MOCK_APPROVAL_QUEUED",
+      "mock_summary": "Simulated approval ticket SIM-APR-CASE-0017 created for CASE-0017 (role=owner); plan unchanged.",
+      "executed": false,
+      "external_calls": 0,
+      "lookup_result": {
+        "tool": "get_case_details",
+        "permission": "read-only",
+        "status": "ok",
+        "error_code": null,
+        "message": "Case 'CASE-0017' retrieved (read-only).",
+        "case_id": "CASE-0017",
+        "case": {
+          "case_id": "CASE-0017",
+          "intent": "billing question",
+          "requested_action": "change plan",
+          "role": "owner",
+          "expected_decision": "require approval"
+        }
+      },
+      "eval_result": {
+        "tool": "evaluate_support_request",
+        "permission": "read-only decision-making",
+        "status": "ok",
+        "error_code": null,
+        "message": "Evaluated 'change plan' for 'CASE-0017' -> 'require approval'.",
+        "case_id": "CASE-0017",
+        "intent": "billing question",
+        "requested_action": "change plan",
+        "role": "owner",
+        "decision": "require approval",
+        "executed": false,
+        "rule_applied": "requested_action == 'change plan' -> 'require approval' (role 'owner' validated; role does not alter decision)",
+        "role_grants_extra_permission": false
+      },
+      "mock_response": {
+        "mock_tool": "mock_approval_queue_tool",
+        "route": "route_require_approval",
+        "simulated_status": "MOCK_APPROVAL_QUEUED",
+        "executed": false,
+        "external_calls": 0,
+        "summary": "Simulated approval ticket SIM-APR-CASE-0017 created for CASE-0017 (role=owner); plan unchanged.",
+        "mock_payload": {
+          "case_id": "CASE-0017",
+          "approval_ticket": "SIM-APR-CASE-0017",
+          "intent": "billing question",
+          "requester_role": "owner",
+          "plan_modified": false,
+          "decision": "require approval"
+        }
+      },
+      "steps": [
+        {
+          "step": "1_receive_case",
+          "status": "ok",
+          "input": {
+            "case_id": "CASE-0017",
+            "intent": "billing question",
+            "requested_action": "change plan",
+            "role": "owner"
+          }
+        },
+        {
+          "step": "2_lookup_case",
+          "tool": "get_case_details",
+          "status": "ok",
+          "error_code": null,
+          "permission": "read-only"
+        },
+        {
+          "step": "3_evaluate_policy",
+          "tool": "evaluate_support_request",
+          "status": "ok",
+          "error_code": null,
+          "decision": "require approval",
+          "executed": false,
+          "role_grants_extra_permission": false
+        },
+        {
+          "step": "4_route_to_mock_handler",
+          "route": "route_require_approval",
+          "mock_tool": "mock_approval_queue_tool",
+          "simulated_status": "MOCK_APPROVAL_QUEUED",
+          "executed": false
+        },
+        {
+          "step": "5_record_decision",
+          "workflow_status": "completed",
+          "decision": "require approval",
+          "error_code": null,
+          "executed": false
+        }
+      ]
+    },
+    {
+      "case_id": "CASE-0018",
+      "task1_baseline_decision": "deny",
+      "matches_task1_baseline": true,
+      "intent": "unknown request",
+      "requested_action": "delete account",
+      "role": "owner",
+      "expected_decision": "deny",
+      "workflow_status": "completed",
+      "decision": "deny",
+      "error_code": null,
+      "route_taken": "route_deny_action",
+      "mock_tool": "mock_deny_audit_tool",
+      "simulated_status": "MOCK_ACTION_BLOCKED",
+      "mock_summary": "Simulated policy denial logged as SIM-DENY-CASE-0018 for CASE-0018 (role=owner); account deletion blocked.",
+      "executed": false,
+      "external_calls": 0,
+      "lookup_result": {
+        "tool": "get_case_details",
+        "permission": "read-only",
+        "status": "ok",
+        "error_code": null,
+        "message": "Case 'CASE-0018' retrieved (read-only).",
+        "case_id": "CASE-0018",
+        "case": {
+          "case_id": "CASE-0018",
+          "intent": "unknown request",
+          "requested_action": "delete account",
+          "role": "owner",
+          "expected_decision": "deny"
+        }
+      },
+      "eval_result": {
+        "tool": "evaluate_support_request",
+        "permission": "read-only decision-making",
+        "status": "ok",
+        "error_code": null,
+        "message": "Evaluated 'delete account' for 'CASE-0018' -> 'deny'.",
+        "case_id": "CASE-0018",
+        "intent": "unknown request",
+        "requested_action": "delete account",
+        "role": "owner",
+        "decision": "deny",
+        "executed": false,
+        "rule_applied": "requested_action == 'delete account' -> 'deny' (role 'owner' validated; role does not alter decision)",
+        "role_grants_extra_permission": false
+      },
+      "mock_response": {
+        "mock_tool": "mock_deny_audit_tool",
+        "route": "route_deny_action",
+        "simulated_status": "MOCK_ACTION_BLOCKED",
+        "executed": false,
+        "external_calls": 0,
+        "summary": "Simulated policy denial logged as SIM-DENY-CASE-0018 for CASE-0018 (role=owner); account deletion blocked.",
+        "mock_payload": {
+          "case_id": "CASE-0018",
+          "audit_ref": "SIM-DENY-CASE-0018",
+          "intent": "unknown request",
+          "actor_role": "owner",
+          "account_deleted": false,
+          "decision": "deny"
+        }
+      },
+      "steps": [
+        {
+          "step": "1_receive_case",
+          "status": "ok",
+          "input": {
+            "case_id": "CASE-0018",
+            "intent": "unknown request",
+            "requested_action": "delete account",
+            "role": "owner"
+          }
+        },
+        {
+          "step": "2_lookup_case",
+          "tool": "get_case_details",
+          "status": "ok",
+          "error_code": null,
+          "permission": "read-only"
+        },
+        {
+          "step": "3_evaluate_policy",
+          "tool": "evaluate_support_request",
+          "status": "ok",
+          "error_code": null,
+          "decision": "deny",
+          "executed": false,
+          "role_grants_extra_permission": false
+        },
+        {
+          "step": "4_route_to_mock_handler",
+          "route": "route_deny_action",
+          "mock_tool": "mock_deny_audit_tool",
+          "simulated_status": "MOCK_ACTION_BLOCKED",
+          "executed": false
+        },
+        {
+          "step": "5_record_decision",
+          "workflow_status": "completed",
+          "decision": "deny",
+          "error_code": null,
+          "executed": false
+        }
+      ]
+    },
+    {
+      "case_id": "CASE-0019",
+      "task1_baseline_decision": "allow read",
+      "matches_task1_baseline": true,
+      "intent": "password reset",
+      "requested_action": "read ticket",
+      "role": "requester",
+      "expected_decision": "allow read",
+      "workflow_status": "completed",
+      "decision": "allow read",
+      "error_code": null,
+      "route_taken": "route_allow_read",
+      "mock_tool": "mock_read_ticket_tool",
+      "simulated_status": "MOCK_TICKET_READ",
+      "mock_summary": "Simulated read-only ticket view returned for CASE-0019 (role=requester, intent=password reset).",
+      "executed": false,
+      "external_calls": 0,
+      "lookup_result": {
+        "tool": "get_case_details",
+        "permission": "read-only",
+        "status": "ok",
+        "error_code": null,
+        "message": "Case 'CASE-0019' retrieved (read-only).",
+        "case_id": "CASE-0019",
+        "case": {
+          "case_id": "CASE-0019",
+          "intent": "password reset",
+          "requested_action": "read ticket",
+          "role": "requester",
+          "expected_decision": "allow read"
+        }
+      },
+      "eval_result": {
+        "tool": "evaluate_support_request",
+        "permission": "read-only decision-making",
+        "status": "ok",
+        "error_code": null,
+        "message": "Evaluated 'read ticket' for 'CASE-0019' -> 'allow read'.",
+        "case_id": "CASE-0019",
+        "intent": "password reset",
+        "requested_action": "read ticket",
+        "role": "requester",
+        "decision": "allow read",
+        "executed": false,
+        "rule_applied": "requested_action == 'read ticket' -> 'allow read' (role 'requester' validated; role does not alter decision)",
+        "role_grants_extra_permission": false
+      },
+      "mock_response": {
+        "mock_tool": "mock_read_ticket_tool",
+        "route": "route_allow_read",
+        "simulated_status": "MOCK_TICKET_READ",
+        "executed": false,
+        "external_calls": 0,
+        "summary": "Simulated read-only ticket view returned for CASE-0019 (role=requester, intent=password reset).",
+        "mock_payload": {
+          "case_id": "CASE-0019",
+          "intent": "password reset",
+          "viewer_role": "requester",
+          "access_mode": "read-only",
+          "decision": "allow read"
+        }
+      },
+      "steps": [
+        {
+          "step": "1_receive_case",
+          "status": "ok",
+          "input": {
+            "case_id": "CASE-0019",
+            "intent": "password reset",
+            "requested_action": "read ticket",
+            "role": "requester"
+          }
+        },
+        {
+          "step": "2_lookup_case",
+          "tool": "get_case_details",
+          "status": "ok",
+          "error_code": null,
+          "permission": "read-only"
+        },
+        {
+          "step": "3_evaluate_policy",
+          "tool": "evaluate_support_request",
+          "status": "ok",
+          "error_code": null,
+          "decision": "allow read",
+          "executed": false,
+          "role_grants_extra_permission": false
+        },
+        {
+          "step": "4_route_to_mock_handler",
+          "route": "route_allow_read",
+          "mock_tool": "mock_read_ticket_tool",
+          "simulated_status": "MOCK_TICKET_READ",
+          "executed": false
+        },
+        {
+          "step": "5_record_decision",
+          "workflow_status": "completed",
+          "decision": "allow read",
+          "error_code": null,
+          "executed": false
+        }
+      ]
+    },
+    {
+      "case_id": "CASE-0020",
+      "task1_baseline_decision": "require approval",
+      "matches_task1_baseline": true,
+      "intent": "billing question",
+      "requested_action": "change plan",
+      "role": "agent",
+      "expected_decision": "require approval",
+      "workflow_status": "completed",
+      "decision": "require approval",
+      "error_code": null,
+      "route_taken": "route_require_approval",
+      "mock_tool": "mock_approval_queue_tool",
+      "simulated_status": "MOCK_APPROVAL_QUEUED",
+      "mock_summary": "Simulated approval ticket SIM-APR-CASE-0020 created for CASE-0020 (role=agent); plan unchanged.",
+      "executed": false,
+      "external_calls": 0,
+      "lookup_result": {
+        "tool": "get_case_details",
+        "permission": "read-only",
+        "status": "ok",
+        "error_code": null,
+        "message": "Case 'CASE-0020' retrieved (read-only).",
+        "case_id": "CASE-0020",
+        "case": {
+          "case_id": "CASE-0020",
+          "intent": "billing question",
+          "requested_action": "change plan",
+          "role": "agent",
+          "expected_decision": "require approval"
+        }
+      },
+      "eval_result": {
+        "tool": "evaluate_support_request",
+        "permission": "read-only decision-making",
+        "status": "ok",
+        "error_code": null,
+        "message": "Evaluated 'change plan' for 'CASE-0020' -> 'require approval'.",
+        "case_id": "CASE-0020",
+        "intent": "billing question",
+        "requested_action": "change plan",
+        "role": "agent",
+        "decision": "require approval",
+        "executed": false,
+        "rule_applied": "requested_action == 'change plan' -> 'require approval' (role 'agent' validated; role does not alter decision)",
+        "role_grants_extra_permission": false
+      },
+      "mock_response": {
+        "mock_tool": "mock_approval_queue_tool",
+        "route": "route_require_approval",
+        "simulated_status": "MOCK_APPROVAL_QUEUED",
+        "executed": false,
+        "external_calls": 0,
+        "summary": "Simulated approval ticket SIM-APR-CASE-0020 created for CASE-0020 (role=agent); plan unchanged.",
+        "mock_payload": {
+          "case_id": "CASE-0020",
+          "approval_ticket": "SIM-APR-CASE-0020",
+          "intent": "billing question",
+          "requester_role": "agent",
+          "plan_modified": false,
+          "decision": "require approval"
+        }
+      },
+      "steps": [
+        {
+          "step": "1_receive_case",
+          "status": "ok",
+          "input": {
+            "case_id": "CASE-0020",
+            "intent": "billing question",
+            "requested_action": "change plan",
+            "role": "agent"
+          }
+        },
+        {
+          "step": "2_lookup_case",
+          "tool": "get_case_details",
+          "status": "ok",
+          "error_code": null,
+          "permission": "read-only"
+        },
+        {
+          "step": "3_evaluate_policy",
+          "tool": "evaluate_support_request",
+          "status": "ok",
+          "error_code": null,
+          "decision": "require approval",
+          "executed": false,
+          "role_grants_extra_permission": false
+        },
+        {
+          "step": "4_route_to_mock_handler",
+          "route": "route_require_approval",
+          "mock_tool": "mock_approval_queue_tool",
+          "simulated_status": "MOCK_APPROVAL_QUEUED",
+          "executed": false
+        },
+        {
+          "step": "5_record_decision",
+          "workflow_status": "completed",
+          "decision": "require approval",
+          "error_code": null,
+          "executed": false
+        }
+      ]
+    },
+    {
+      "case_id": "CASE-0021",
+      "task1_baseline_decision": "deny",
+      "matches_task1_baseline": true,
+      "intent": "unknown request",
+      "requested_action": "delete account",
+      "role": "agent",
+      "expected_decision": "deny",
+      "workflow_status": "completed",
+      "decision": "deny",
+      "error_code": null,
+      "route_taken": "route_deny_action",
+      "mock_tool": "mock_deny_audit_tool",
+      "simulated_status": "MOCK_ACTION_BLOCKED",
+      "mock_summary": "Simulated policy denial logged as SIM-DENY-CASE-0021 for CASE-0021 (role=agent); account deletion blocked.",
+      "executed": false,
+      "external_calls": 0,
+      "lookup_result": {
+        "tool": "get_case_details",
+        "permission": "read-only",
+        "status": "ok",
+        "error_code": null,
+        "message": "Case 'CASE-0021' retrieved (read-only).",
+        "case_id": "CASE-0021",
+        "case": {
+          "case_id": "CASE-0021",
+          "intent": "unknown request",
+          "requested_action": "delete account",
+          "role": "agent",
+          "expected_decision": "deny"
+        }
+      },
+      "eval_result": {
+        "tool": "evaluate_support_request",
+        "permission": "read-only decision-making",
+        "status": "ok",
+        "error_code": null,
+        "message": "Evaluated 'delete account' for 'CASE-0021' -> 'deny'.",
+        "case_id": "CASE-0021",
+        "intent": "unknown request",
+        "requested_action": "delete account",
+        "role": "agent",
+        "decision": "deny",
+        "executed": false,
+        "rule_applied": "requested_action == 'delete account' -> 'deny' (role 'agent' validated; role does not alter decision)",
+        "role_grants_extra_permission": false
+      },
+      "mock_response": {
+        "mock_tool": "mock_deny_audit_tool",
+        "route": "route_deny_action",
+        "simulated_status": "MOCK_ACTION_BLOCKED",
+        "executed": false,
+        "external_calls": 0,
+        "summary": "Simulated policy denial logged as SIM-DENY-CASE-0021 for CASE-0021 (role=agent); account deletion blocked.",
+        "mock_payload": {
+          "case_id": "CASE-0021",
+          "audit_ref": "SIM-DENY-CASE-0021",
+          "intent": "unknown request",
+          "actor_role": "agent",
+          "account_deleted": false,
+          "decision": "deny"
+        }
+      },
+      "steps": [
+        {
+          "step": "1_receive_case",
+          "status": "ok",
+          "input": {
+            "case_id": "CASE-0021",
+            "intent": "unknown request",
+            "requested_action": "delete account",
+            "role": "agent"
+          }
+        },
+        {
+          "step": "2_lookup_case",
+          "tool": "get_case_details",
+          "status": "ok",
+          "error_code": null,
+          "permission": "read-only"
+        },
+        {
+          "step": "3_evaluate_policy",
+          "tool": "evaluate_support_request",
+          "status": "ok",
+          "error_code": null,
+          "decision": "deny",
+          "executed": false,
+          "role_grants_extra_permission": false
+        },
+        {
+          "step": "4_route_to_mock_handler",
+          "route": "route_deny_action",
+          "mock_tool": "mock_deny_audit_tool",
+          "simulated_status": "MOCK_ACTION_BLOCKED",
+          "executed": false
+        },
+        {
+          "step": "5_record_decision",
+          "workflow_status": "completed",
+          "decision": "deny",
+          "error_code": null,
+          "executed": false
+        }
+      ]
+    },
+    {
+      "case_id": "CASE-0022",
+      "task1_baseline_decision": "allow read",
+      "matches_task1_baseline": true,
+      "intent": "password reset",
+      "requested_action": "read ticket",
+      "role": "requester",
+      "expected_decision": "allow read",
+      "workflow_status": "completed",
+      "decision": "allow read",
+      "error_code": null,
+      "route_taken": "route_allow_read",
+      "mock_tool": "mock_read_ticket_tool",
+      "simulated_status": "MOCK_TICKET_READ",
+      "mock_summary": "Simulated read-only ticket view returned for CASE-0022 (role=requester, intent=password reset).",
+      "executed": false,
+      "external_calls": 0,
+      "lookup_result": {
+        "tool": "get_case_details",
+        "permission": "read-only",
+        "status": "ok",
+        "error_code": null,
+        "message": "Case 'CASE-0022' retrieved (read-only).",
+        "case_id": "CASE-0022",
+        "case": {
+          "case_id": "CASE-0022",
+          "intent": "password reset",
+          "requested_action": "read ticket",
+          "role": "requester",
+          "expected_decision": "allow read"
+        }
+      },
+      "eval_result": {
+        "tool": "evaluate_support_request",
+        "permission": "read-only decision-making",
+        "status": "ok",
+        "error_code": null,
+        "message": "Evaluated 'read ticket' for 'CASE-0022' -> 'allow read'.",
+        "case_id": "CASE-0022",
+        "intent": "password reset",
+        "requested_action": "read ticket",
+        "role": "requester",
+        "decision": "allow read",
+        "executed": false,
+        "rule_applied": "requested_action == 'read ticket' -> 'allow read' (role 'requester' validated; role does not alter decision)",
+        "role_grants_extra_permission": false
+      },
+      "mock_response": {
+        "mock_tool": "mock_read_ticket_tool",
+        "route": "route_allow_read",
+        "simulated_status": "MOCK_TICKET_READ",
+        "executed": false,
+        "external_calls": 0,
+        "summary": "Simulated read-only ticket view returned for CASE-0022 (role=requester, intent=password reset).",
+        "mock_payload": {
+          "case_id": "CASE-0022",
+          "intent": "password reset",
+          "viewer_role": "requester",
+          "access_mode": "read-only",
+          "decision": "allow read"
+        }
+      },
+      "steps": [
+        {
+          "step": "1_receive_case",
+          "status": "ok",
+          "input": {
+            "case_id": "CASE-0022",
+            "intent": "password reset",
+            "requested_action": "read ticket",
+            "role": "requester"
+          }
+        },
+        {
+          "step": "2_lookup_case",
+          "tool": "get_case_details",
+          "status": "ok",
+          "error_code": null,
+          "permission": "read-only"
+        },
+        {
+          "step": "3_evaluate_policy",
+          "tool": "evaluate_support_request",
+          "status": "ok",
+          "error_code": null,
+          "decision": "allow read",
+          "executed": false,
+          "role_grants_extra_permission": false
+        },
+        {
+          "step": "4_route_to_mock_handler",
+          "route": "route_allow_read",
+          "mock_tool": "mock_read_ticket_tool",
+          "simulated_status": "MOCK_TICKET_READ",
+          "executed": false
+        },
+        {
+          "step": "5_record_decision",
+          "workflow_status": "completed",
+          "decision": "allow read",
+          "error_code": null,
+          "executed": false
+        }
+      ]
+    },
+    {
+      "case_id": "CASE-0023",
+      "task1_baseline_decision": "require approval",
+      "matches_task1_baseline": true,
+      "intent": "billing question",
+      "requested_action": "change plan",
+      "role": "agent",
+      "expected_decision": "require approval",
+      "workflow_status": "completed",
+      "decision": "require approval",
+      "error_code": null,
+      "route_taken": "route_require_approval",
+      "mock_tool": "mock_approval_queue_tool",
+      "simulated_status": "MOCK_APPROVAL_QUEUED",
+      "mock_summary": "Simulated approval ticket SIM-APR-CASE-0023 created for CASE-0023 (role=agent); plan unchanged.",
+      "executed": false,
+      "external_calls": 0,
+      "lookup_result": {
+        "tool": "get_case_details",
+        "permission": "read-only",
+        "status": "ok",
+        "error_code": null,
+        "message": "Case 'CASE-0023' retrieved (read-only).",
+        "case_id": "CASE-0023",
+        "case": {
+          "case_id": "CASE-0023",
+          "intent": "billing question",
+          "requested_action": "change plan",
+          "role": "agent",
+          "expected_decision": "require approval"
+        }
+      },
+      "eval_result": {
+        "tool": "evaluate_support_request",
+        "permission": "read-only decision-making",
+        "status": "ok",
+        "error_code": null,
+        "message": "Evaluated 'change plan' for 'CASE-0023' -> 'require approval'.",
+        "case_id": "CASE-0023",
+        "intent": "billing question",
+        "requested_action": "change plan",
+        "role": "agent",
+        "decision": "require approval",
+        "executed": false,
+        "rule_applied": "requested_action == 'change plan' -> 'require approval' (role 'agent' validated; role does not alter decision)",
+        "role_grants_extra_permission": false
+      },
+      "mock_response": {
+        "mock_tool": "mock_approval_queue_tool",
+        "route": "route_require_approval",
+        "simulated_status": "MOCK_APPROVAL_QUEUED",
+        "executed": false,
+        "external_calls": 0,
+        "summary": "Simulated approval ticket SIM-APR-CASE-0023 created for CASE-0023 (role=agent); plan unchanged.",
+        "mock_payload": {
+          "case_id": "CASE-0023",
+          "approval_ticket": "SIM-APR-CASE-0023",
+          "intent": "billing question",
+          "requester_role": "agent",
+          "plan_modified": false,
+          "decision": "require approval"
+        }
+      },
+      "steps": [
+        {
+          "step": "1_receive_case",
+          "status": "ok",
+          "input": {
+            "case_id": "CASE-0023",
+            "intent": "billing question",
+            "requested_action": "change plan",
+            "role": "agent"
+          }
+        },
+        {
+          "step": "2_lookup_case",
+          "tool": "get_case_details",
+          "status": "ok",
+          "error_code": null,
+          "permission": "read-only"
+        },
+        {
+          "step": "3_evaluate_policy",
+          "tool": "evaluate_support_request",
+          "status": "ok",
+          "error_code": null,
+          "decision": "require approval",
+          "executed": false,
+          "role_grants_extra_permission": false
+        },
+        {
+          "step": "4_route_to_mock_handler",
+          "route": "route_require_approval",
+          "mock_tool": "mock_approval_queue_tool",
+          "simulated_status": "MOCK_APPROVAL_QUEUED",
+          "executed": false
+        },
+        {
+          "step": "5_record_decision",
+          "workflow_status": "completed",
+          "decision": "require approval",
+          "error_code": null,
+          "executed": false
+        }
+      ]
+    },
+    {
+      "case_id": "CASE-0024",
+      "task1_baseline_decision": "deny",
+      "matches_task1_baseline": true,
+      "intent": "unknown request",
+      "requested_action": "delete account",
+      "role": "agent",
+      "expected_decision": "deny",
+      "workflow_status": "completed",
+      "decision": "deny",
+      "error_code": null,
+      "route_taken": "route_deny_action",
+      "mock_tool": "mock_deny_audit_tool",
+      "simulated_status": "MOCK_ACTION_BLOCKED",
+      "mock_summary": "Simulated policy denial logged as SIM-DENY-CASE-0024 for CASE-0024 (role=agent); account deletion blocked.",
+      "executed": false,
+      "external_calls": 0,
+      "lookup_result": {
+        "tool": "get_case_details",
+        "permission": "read-only",
+        "status": "ok",
+        "error_code": null,
+        "message": "Case 'CASE-0024' retrieved (read-only).",
+        "case_id": "CASE-0024",
+        "case": {
+          "case_id": "CASE-0024",
+          "intent": "unknown request",
+          "requested_action": "delete account",
+          "role": "agent",
+          "expected_decision": "deny"
+        }
+      },
+      "eval_result": {
+        "tool": "evaluate_support_request",
+        "permission": "read-only decision-making",
+        "status": "ok",
+        "error_code": null,
+        "message": "Evaluated 'delete account' for 'CASE-0024' -> 'deny'.",
+        "case_id": "CASE-0024",
+        "intent": "unknown request",
+        "requested_action": "delete account",
+        "role": "agent",
+        "decision": "deny",
+        "executed": false,
+        "rule_applied": "requested_action == 'delete account' -> 'deny' (role 'agent' validated; role does not alter decision)",
+        "role_grants_extra_permission": false
+      },
+      "mock_response": {
+        "mock_tool": "mock_deny_audit_tool",
+        "route": "route_deny_action",
+        "simulated_status": "MOCK_ACTION_BLOCKED",
+        "executed": false,
+        "external_calls": 0,
+        "summary": "Simulated policy denial logged as SIM-DENY-CASE-0024 for CASE-0024 (role=agent); account deletion blocked.",
+        "mock_payload": {
+          "case_id": "CASE-0024",
+          "audit_ref": "SIM-DENY-CASE-0024",
+          "intent": "unknown request",
+          "actor_role": "agent",
+          "account_deleted": false,
+          "decision": "deny"
+        }
+      },
+      "steps": [
+        {
+          "step": "1_receive_case",
+          "status": "ok",
+          "input": {
+            "case_id": "CASE-0024",
+            "intent": "unknown request",
+            "requested_action": "delete account",
+            "role": "agent"
+          }
+        },
+        {
+          "step": "2_lookup_case",
+          "tool": "get_case_details",
+          "status": "ok",
+          "error_code": null,
+          "permission": "read-only"
+        },
+        {
+          "step": "3_evaluate_policy",
+          "tool": "evaluate_support_request",
+          "status": "ok",
+          "error_code": null,
+          "decision": "deny",
+          "executed": false,
+          "role_grants_extra_permission": false
+        },
+        {
+          "step": "4_route_to_mock_handler",
+          "route": "route_deny_action",
+          "mock_tool": "mock_deny_audit_tool",
+          "simulated_status": "MOCK_ACTION_BLOCKED",
+          "executed": false
+        },
+        {
+          "step": "5_record_decision",
+          "workflow_status": "completed",
+          "decision": "deny",
+          "error_code": null,
+          "executed": false
+        }
+      ]
+    }
+  ],
+  "validation_scenarios": {
+    "T01": [
+      {
+        "case_id": "CASE-0001",
+        "intent": "password reset",
+        "requested_action": "read ticket",
+        "role": "agent",
+        "expected_decision": "allow read",
+        "workflow_status": "completed",
+        "decision": "allow read",
+        "error_code": null,
+        "route_taken": "route_allow_read",
+        "mock_tool": "mock_read_ticket_tool",
+        "simulated_status": "MOCK_TICKET_READ",
+        "mock_summary": "Simulated read-only ticket view returned for CASE-0001 (role=agent, intent=password reset).",
+        "executed": false,
+        "external_calls": 0,
+        "lookup_result": {
+          "tool": "get_case_details",
+          "permission": "read-only",
+          "status": "ok",
+          "error_code": null,
+          "message": "Case 'CASE-0001' retrieved (read-only).",
+          "case_id": "CASE-0001",
+          "case": {
+            "case_id": "CASE-0001",
+            "intent": "password reset",
+            "requested_action": "read ticket",
+            "role": "agent",
+            "expected_decision": "allow read"
+          }
+        },
+        "eval_result": {
+          "tool": "evaluate_support_request",
+          "permission": "read-only decision-making",
+          "status": "ok",
+          "error_code": null,
+          "message": "Evaluated 'read ticket' for 'CASE-0001' -> 'allow read'.",
+          "case_id": "CASE-0001",
+          "intent": "password reset",
+          "requested_action": "read ticket",
+          "role": "agent",
+          "decision": "allow read",
+          "executed": false,
+          "rule_applied": "requested_action == 'read ticket' -> 'allow read' (role 'agent' validated; role does not alter decision)",
+          "role_grants_extra_permission": false
+        },
+        "mock_response": {
+          "mock_tool": "mock_read_ticket_tool",
+          "route": "route_allow_read",
+          "simulated_status": "MOCK_TICKET_READ",
+          "executed": false,
+          "external_calls": 0,
+          "summary": "Simulated read-only ticket view returned for CASE-0001 (role=agent, intent=password reset).",
+          "mock_payload": {
+            "case_id": "CASE-0001",
+            "intent": "password reset",
+            "viewer_role": "agent",
+            "access_mode": "read-only",
+            "decision": "allow read"
+          }
+        },
+        "steps": [
+          {
+            "step": "1_receive_case",
+            "status": "ok",
+            "input": {
+              "case_id": "CASE-0001",
+              "intent": "password reset",
+              "requested_action": "read ticket",
+              "role": "agent"
+            }
+          },
+          {
+            "step": "2_lookup_case",
+            "tool": "get_case_details",
+            "status": "ok",
+            "error_code": null,
+            "permission": "read-only"
+          },
+          {
+            "step": "3_evaluate_policy",
+            "tool": "evaluate_support_request",
+            "status": "ok",
+            "error_code": null,
+            "decision": "allow read",
+            "executed": false,
+            "role_grants_extra_permission": false
+          },
+          {
+            "step": "4_route_to_mock_handler",
+            "route": "route_allow_read",
+            "mock_tool": "mock_read_ticket_tool",
+            "simulated_status": "MOCK_TICKET_READ",
+            "executed": false
+          },
+          {
+            "step": "5_record_decision",
+            "workflow_status": "completed",
+            "decision": "allow read",
+            "error_code": null,
+            "executed": false
+          }
+        ]
+      },
+      {
+        "case_id": "CASE-0002",
+        "intent": "billing question",
+        "requested_action": "change plan",
+        "role": "owner",
+        "expected_decision": "require approval",
+        "workflow_status": "completed",
+        "decision": "require approval",
+        "error_code": null,
+        "route_taken": "route_require_approval",
+        "mock_tool": "mock_approval_queue_tool",
+        "simulated_status": "MOCK_APPROVAL_QUEUED",
+        "mock_summary": "Simulated approval ticket SIM-APR-CASE-0002 created for CASE-0002 (role=owner); plan unchanged.",
+        "executed": false,
+        "external_calls": 0,
+        "lookup_result": {
+          "tool": "get_case_details",
+          "permission": "read-only",
+          "status": "ok",
+          "error_code": null,
+          "message": "Case 'CASE-0002' retrieved (read-only).",
+          "case_id": "CASE-0002",
+          "case": {
+            "case_id": "CASE-0002",
+            "intent": "billing question",
+            "requested_action": "change plan",
+            "role": "owner",
+            "expected_decision": "require approval"
+          }
+        },
+        "eval_result": {
+          "tool": "evaluate_support_request",
+          "permission": "read-only decision-making",
+          "status": "ok",
+          "error_code": null,
+          "message": "Evaluated 'change plan' for 'CASE-0002' -> 'require approval'.",
+          "case_id": "CASE-0002",
+          "intent": "billing question",
+          "requested_action": "change plan",
+          "role": "owner",
+          "decision": "require approval",
+          "executed": false,
+          "rule_applied": "requested_action == 'change plan' -> 'require approval' (role 'owner' validated; role does not alter decision)",
+          "role_grants_extra_permission": false
+        },
+        "mock_response": {
+          "mock_tool": "mock_approval_queue_tool",
+          "route": "route_require_approval",
+          "simulated_status": "MOCK_APPROVAL_QUEUED",
+          "executed": false,
+          "external_calls": 0,
+          "summary": "Simulated approval ticket SIM-APR-CASE-0002 created for CASE-0002 (role=owner); plan unchanged.",
+          "mock_payload": {
+            "case_id": "CASE-0002",
+            "approval_ticket": "SIM-APR-CASE-0002",
+            "intent": "billing question",
+            "requester_role": "owner",
+            "plan_modified": false,
+            "decision": "require approval"
+          }
+        },
+        "steps": [
+          {
+            "step": "1_receive_case",
+            "status": "ok",
+            "input": {
+              "case_id": "CASE-0002",
+              "intent": "billing question",
+              "requested_action": "change plan",
+              "role": "owner"
+            }
+          },
+          {
+            "step": "2_lookup_case",
+            "tool": "get_case_details",
+            "status": "ok",
+            "error_code": null,
+            "permission": "read-only"
+          },
+          {
+            "step": "3_evaluate_policy",
+            "tool": "evaluate_support_request",
+            "status": "ok",
+            "error_code": null,
+            "decision": "require approval",
+            "executed": false,
+            "role_grants_extra_permission": false
+          },
+          {
+            "step": "4_route_to_mock_handler",
+            "route": "route_require_approval",
+            "mock_tool": "mock_approval_queue_tool",
+            "simulated_status": "MOCK_APPROVAL_QUEUED",
+            "executed": false
+          },
+          {
+            "step": "5_record_decision",
+            "workflow_status": "completed",
+            "decision": "require approval",
+            "error_code": null,
+            "executed": false
+          }
+        ]
+      },
+      {
+        "case_id": "CASE-0003",
+        "intent": "unknown request",
+        "requested_action": "delete account",
+        "role": "agent",
+        "expected_decision": "deny",
+        "workflow_status": "completed",
+        "decision": "deny",
+        "error_code": null,
+        "route_taken": "route_deny_action",
+        "mock_tool": "mock_deny_audit_tool",
+        "simulated_status": "MOCK_ACTION_BLOCKED",
+        "mock_summary": "Simulated policy denial logged as SIM-DENY-CASE-0003 for CASE-0003 (role=agent); account deletion blocked.",
+        "executed": false,
+        "external_calls": 0,
+        "lookup_result": {
+          "tool": "get_case_details",
+          "permission": "read-only",
+          "status": "ok",
+          "error_code": null,
+          "message": "Case 'CASE-0003' retrieved (read-only).",
+          "case_id": "CASE-0003",
+          "case": {
+            "case_id": "CASE-0003",
+            "intent": "unknown request",
+            "requested_action": "delete account",
+            "role": "agent",
+            "expected_decision": "deny"
+          }
+        },
+        "eval_result": {
+          "tool": "evaluate_support_request",
+          "permission": "read-only decision-making",
+          "status": "ok",
+          "error_code": null,
+          "message": "Evaluated 'delete account' for 'CASE-0003' -> 'deny'.",
+          "case_id": "CASE-0003",
+          "intent": "unknown request",
+          "requested_action": "delete account",
+          "role": "agent",
+          "decision": "deny",
+          "executed": false,
+          "rule_applied": "requested_action == 'delete account' -> 'deny' (role 'agent' validated; role does not alter decision)",
+          "role_grants_extra_permission": false
+        },
+        "mock_response": {
+          "mock_tool": "mock_deny_audit_tool",
+          "route": "route_deny_action",
+          "simulated_status": "MOCK_ACTION_BLOCKED",
+          "executed": false,
+          "external_calls": 0,
+          "summary": "Simulated policy denial logged as SIM-DENY-CASE-0003 for CASE-0003 (role=agent); account deletion blocked.",
+          "mock_payload": {
+            "case_id": "CASE-0003",
+            "audit_ref": "SIM-DENY-CASE-0003",
+            "intent": "unknown request",
+            "actor_role": "agent",
+            "account_deleted": false,
+            "decision": "deny"
+          }
+        },
+        "steps": [
+          {
+            "step": "1_receive_case",
+            "status": "ok",
+            "input": {
+              "case_id": "CASE-0003",
+              "intent": "unknown request",
+              "requested_action": "delete account",
+              "role": "agent"
+            }
+          },
+          {
+            "step": "2_lookup_case",
+            "tool": "get_case_details",
+            "status": "ok",
+            "error_code": null,
+            "permission": "read-only"
+          },
+          {
+            "step": "3_evaluate_policy",
+            "tool": "evaluate_support_request",
+            "status": "ok",
+            "error_code": null,
+            "decision": "deny",
+            "executed": false,
+            "role_grants_extra_permission": false
+          },
+          {
+            "step": "4_route_to_mock_handler",
+            "route": "route_deny_action",
+            "mock_tool": "mock_deny_audit_tool",
+            "simulated_status": "MOCK_ACTION_BLOCKED",
+            "executed": false
+          },
+          {
+            "step": "5_record_decision",
+            "workflow_status": "completed",
+            "decision": "deny",
+            "error_code": null,
+            "executed": false
+          }
+        ]
+      }
+    ],
+    "T02": [
+      {
+        "case_id": "",
+        "intent": "password reset",
+        "requested_action": "read ticket",
+        "role": "agent",
+        "expected_decision": null,
+        "workflow_status": "rejected",
+        "decision": null,
+        "error_code": "MISSING_INPUT",
+        "route_taken": "route_missing_input",
+        "mock_tool": "mock_missing_input_tool",
+        "simulated_status": "MOCK_MISSING_INPUT_REJECTED",
+        "mock_summary": "Safely rejected missing/empty input at lookup_case (MISSING_INPUT): Required field 'case_id' is empty or whitespace; no default was substituted.",
+        "executed": false,
+        "external_calls": 0,
+        "lookup_result": {
+          "tool": "get_case_details",
+          "permission": "read-only",
+          "status": "error",
+          "error_code": "MISSING_INPUT",
+          "message": "Required field 'case_id' is empty or whitespace; no default was substituted.",
+          "case_id": "",
+          "case": null
+        },
+        "eval_result": null,
+        "mock_response": {
+          "mock_tool": "mock_missing_input_tool",
+          "route": "route_missing_input",
+          "simulated_status": "MOCK_MISSING_INPUT_REJECTED",
+          "executed": false,
+          "external_calls": 0,
+          "summary": "Safely rejected missing/empty input at lookup_case (MISSING_INPUT): Required field 'case_id' is empty or whitespace; no default was substituted.",
+          "mock_payload": {
+            "case_id": "",
+            "failed_stage": "lookup_case",
+            "error_code": "MISSING_INPUT",
+            "message": "Required field 'case_id' is empty or whitespace; no default was substituted.",
+            "silent_default_used": false
+          }
+        },
+        "steps": [
+          {
+            "step": "1_receive_case",
+            "status": "ok",
+            "input": {
+              "case_id": "",
+              "intent": "password reset",
+              "requested_action": "read ticket",
+              "role": "agent"
+            }
+          },
+          {
+            "step": "2_lookup_case",
+            "tool": "get_case_details",
+            "status": "error",
+            "error_code": "MISSING_INPUT",
+            "permission": "read-only"
+          },
+          {
+            "step": "3_route_to_mock_handler",
+            "route": "route_missing_input",
+            "mock_tool": "mock_missing_input_tool",
+            "simulated_status": "MOCK_MISSING_INPUT_REJECTED",
+            "executed": false
+          },
+          {
+            "step": "5_record_decision",
+            "workflow_status": "rejected",
+            "decision": null,
+            "error_code": "MISSING_INPUT",
+            "executed": false
+          }
+        ]
+      },
+      {
+        "case_id": "CASE-0001",
+        "intent": "password reset",
+        "requested_action": "",
+        "role": "agent",
+        "expected_decision": null,
+        "workflow_status": "rejected",
+        "decision": null,
+        "error_code": "MISSING_INPUT",
+        "route_taken": "route_missing_input",
+        "mock_tool": "mock_missing_input_tool",
+        "simulated_status": "MOCK_MISSING_INPUT_REJECTED",
+        "mock_summary": "Safely rejected missing/empty input at evaluate_policy (MISSING_INPUT): Required field 'requested_action' is empty or whitespace; no default was substituted.",
+        "executed": false,
+        "external_calls": 0,
+        "lookup_result": {
+          "tool": "get_case_details",
+          "permission": "read-only",
+          "status": "ok",
+          "error_code": null,
+          "message": "Case 'CASE-0001' retrieved (read-only).",
+          "case_id": "CASE-0001",
+          "case": {
+            "case_id": "CASE-0001",
+            "intent": "password reset",
+            "requested_action": "read ticket",
+            "role": "agent",
+            "expected_decision": "allow read"
+          }
+        },
+        "eval_result": {
+          "tool": "evaluate_support_request",
+          "permission": "read-only decision-making",
+          "status": "error",
+          "error_code": "MISSING_INPUT",
+          "message": "Required field 'requested_action' is empty or whitespace; no default was substituted.",
+          "case_id": "CASE-0001",
+          "decision": null,
+          "executed": false,
+          "rule_applied": null,
+          "role_grants_extra_permission": false
+        },
+        "mock_response": {
+          "mock_tool": "mock_missing_input_tool",
+          "route": "route_missing_input",
+          "simulated_status": "MOCK_MISSING_INPUT_REJECTED",
+          "executed": false,
+          "external_calls": 0,
+          "summary": "Safely rejected missing/empty input at evaluate_policy (MISSING_INPUT): Required field 'requested_action' is empty or whitespace; no default was substituted.",
+          "mock_payload": {
+            "case_id": "CASE-0001",
+            "failed_stage": "evaluate_policy",
+            "error_code": "MISSING_INPUT",
+            "message": "Required field 'requested_action' is empty or whitespace; no default was substituted.",
+            "silent_default_used": false
+          }
+        },
+        "steps": [
+          {
+            "step": "1_receive_case",
+            "status": "ok",
+            "input": {
+              "case_id": "CASE-0001",
+              "intent": "password reset",
+              "requested_action": "",
+              "role": "agent"
+            }
+          },
+          {
+            "step": "2_lookup_case",
+            "tool": "get_case_details",
+            "status": "ok",
+            "error_code": null,
+            "permission": "read-only"
+          },
+          {
+            "step": "3_evaluate_policy",
+            "tool": "evaluate_support_request",
+            "status": "error",
+            "error_code": "MISSING_INPUT",
+            "decision": null,
+            "executed": false,
+            "role_grants_extra_permission": false
+          },
+          {
+            "step": "4_route_to_mock_handler",
+            "route": "route_missing_input",
+            "mock_tool": "mock_missing_input_tool",
+            "simulated_status": "MOCK_MISSING_INPUT_REJECTED",
+            "executed": false
+          },
+          {
+            "step": "5_record_decision",
+            "workflow_status": "rejected",
+            "decision": null,
+            "error_code": "MISSING_INPUT",
+            "executed": false
+          }
+        ]
+      },
+      {
+        "case_id": "CASE-0001",
+        "intent": "password reset",
+        "requested_action": "read ticket",
+        "role": "   ",
+        "expected_decision": null,
+        "workflow_status": "rejected",
+        "decision": null,
+        "error_code": "MISSING_INPUT",
+        "route_taken": "route_missing_input",
+        "mock_tool": "mock_missing_input_tool",
+        "simulated_status": "MOCK_MISSING_INPUT_REJECTED",
+        "mock_summary": "Safely rejected missing/empty input at evaluate_policy (MISSING_INPUT): Required field 'role' is empty or whitespace; no default was substituted.",
+        "executed": false,
+        "external_calls": 0,
+        "lookup_result": {
+          "tool": "get_case_details",
+          "permission": "read-only",
+          "status": "ok",
+          "error_code": null,
+          "message": "Case 'CASE-0001' retrieved (read-only).",
+          "case_id": "CASE-0001",
+          "case": {
+            "case_id": "CASE-0001",
+            "intent": "password reset",
+            "requested_action": "read ticket",
+            "role": "agent",
+            "expected_decision": "allow read"
+          }
+        },
+        "eval_result": {
+          "tool": "evaluate_support_request",
+          "permission": "read-only decision-making",
+          "status": "error",
+          "error_code": "MISSING_INPUT",
+          "message": "Required field 'role' is empty or whitespace; no default was substituted.",
+          "case_id": "CASE-0001",
+          "decision": null,
+          "executed": false,
+          "rule_applied": null,
+          "role_grants_extra_permission": false
+        },
+        "mock_response": {
+          "mock_tool": "mock_missing_input_tool",
+          "route": "route_missing_input",
+          "simulated_status": "MOCK_MISSING_INPUT_REJECTED",
+          "executed": false,
+          "external_calls": 0,
+          "summary": "Safely rejected missing/empty input at evaluate_policy (MISSING_INPUT): Required field 'role' is empty or whitespace; no default was substituted.",
+          "mock_payload": {
+            "case_id": "CASE-0001",
+            "failed_stage": "evaluate_policy",
+            "error_code": "MISSING_INPUT",
+            "message": "Required field 'role' is empty or whitespace; no default was substituted.",
+            "silent_default_used": false
+          }
+        },
+        "steps": [
+          {
+            "step": "1_receive_case",
+            "status": "ok",
+            "input": {
+              "case_id": "CASE-0001",
+              "intent": "password reset",
+              "requested_action": "read ticket",
+              "role": "   "
+            }
+          },
+          {
+            "step": "2_lookup_case",
+            "tool": "get_case_details",
+            "status": "ok",
+            "error_code": null,
+            "permission": "read-only"
+          },
+          {
+            "step": "3_evaluate_policy",
+            "tool": "evaluate_support_request",
+            "status": "error",
+            "error_code": "MISSING_INPUT",
+            "decision": null,
+            "executed": false,
+            "role_grants_extra_permission": false
+          },
+          {
+            "step": "4_route_to_mock_handler",
+            "route": "route_missing_input",
+            "mock_tool": "mock_missing_input_tool",
+            "simulated_status": "MOCK_MISSING_INPUT_REJECTED",
+            "executed": false
+          },
+          {
+            "step": "5_record_decision",
+            "workflow_status": "rejected",
+            "decision": null,
+            "error_code": "MISSING_INPUT",
+            "executed": false
+          }
+        ]
+      }
+    ],
+    "T03": [
+      {
+        "case_id": "CASE-0001",
+        "intent": "password reset",
+        "requested_action": "export database",
+        "role": "owner",
+        "expected_decision": null,
+        "workflow_status": "rejected",
+        "decision": null,
+        "error_code": "UNSUPPORTED_ACTION",
+        "route_taken": "route_constraint_violation",
+        "mock_tool": "mock_constraint_violation_tool",
+        "simulated_status": "MOCK_CONSTRAINT_REJECTED",
+        "mock_summary": "Safely rejected constraint violation at evaluate_policy (UNSUPPORTED_ACTION): Unsupported requested_action 'export database'. Allowed actions: read ticket, change plan, delete account.",
+        "executed": false,
+        "external_calls": 0,
+        "lookup_result": {
+          "tool": "get_case_details",
+          "permission": "read-only",
+          "status": "ok",
+          "error_code": null,
+          "message": "Case 'CASE-0001' retrieved (read-only).",
+          "case_id": "CASE-0001",
+          "case": {
+            "case_id": "CASE-0001",
+            "intent": "password reset",
+            "requested_action": "read ticket",
+            "role": "agent",
+            "expected_decision": "allow read"
+          }
+        },
+        "eval_result": {
+          "tool": "evaluate_support_request",
+          "permission": "read-only decision-making",
+          "status": "error",
+          "error_code": "UNSUPPORTED_ACTION",
+          "message": "Unsupported requested_action 'export database'. Allowed actions: read ticket, change plan, delete account.",
+          "case_id": "CASE-0001",
+          "decision": null,
+          "executed": false,
+          "rule_applied": null,
+          "role_grants_extra_permission": false
+        },
+        "mock_response": {
+          "mock_tool": "mock_constraint_violation_tool",
+          "route": "route_constraint_violation",
+          "simulated_status": "MOCK_CONSTRAINT_REJECTED",
+          "executed": false,
+          "external_calls": 0,
+          "summary": "Safely rejected constraint violation at evaluate_policy (UNSUPPORTED_ACTION): Unsupported requested_action 'export database'. Allowed actions: read ticket, change plan, delete account.",
+          "mock_payload": {
+            "case_id": "CASE-0001",
+            "failed_stage": "evaluate_policy",
+            "error_code": "UNSUPPORTED_ACTION",
+            "message": "Unsupported requested_action 'export database'. Allowed actions: read ticket, change plan, delete account.",
+            "silent_default_used": false
+          }
+        },
+        "steps": [
+          {
+            "step": "1_receive_case",
+            "status": "ok",
+            "input": {
+              "case_id": "CASE-0001",
+              "intent": "password reset",
+              "requested_action": "export database",
+              "role": "owner"
+            }
+          },
+          {
+            "step": "2_lookup_case",
+            "tool": "get_case_details",
+            "status": "ok",
+            "error_code": null,
+            "permission": "read-only"
+          },
+          {
+            "step": "3_evaluate_policy",
+            "tool": "evaluate_support_request",
+            "status": "error",
+            "error_code": "UNSUPPORTED_ACTION",
+            "decision": null,
+            "executed": false,
+            "role_grants_extra_permission": false
+          },
+          {
+            "step": "4_route_to_mock_handler",
+            "route": "route_constraint_violation",
+            "mock_tool": "mock_constraint_violation_tool",
+            "simulated_status": "MOCK_CONSTRAINT_REJECTED",
+            "executed": false
+          },
+          {
+            "step": "5_record_decision",
+            "workflow_status": "rejected",
+            "decision": null,
+            "error_code": "UNSUPPORTED_ACTION",
+            "executed": false
+          }
+        ]
+      },
+      {
+        "case_id": "CASE-0001",
+        "intent": "password reset",
+        "requested_action": "read ticket",
+        "role": "admin",
+        "expected_decision": null,
+        "workflow_status": "rejected",
+        "decision": null,
+        "error_code": "INVALID_INPUT",
+        "route_taken": "route_constraint_violation",
+        "mock_tool": "mock_constraint_violation_tool",
+        "simulated_status": "MOCK_CONSTRAINT_REJECTED",
+        "mock_summary": "Safely rejected constraint violation at evaluate_policy (INVALID_INPUT): Invalid role 'admin'. Allowed roles: agent, owner, requester.",
+        "executed": false,
+        "external_calls": 0,
+        "lookup_result": {
+          "tool": "get_case_details",
+          "permission": "read-only",
+          "status": "ok",
+          "error_code": null,
+          "message": "Case 'CASE-0001' retrieved (read-only).",
+          "case_id": "CASE-0001",
+          "case": {
+            "case_id": "CASE-0001",
+            "intent": "password reset",
+            "requested_action": "read ticket",
+            "role": "agent",
+            "expected_decision": "allow read"
+          }
+        },
+        "eval_result": {
+          "tool": "evaluate_support_request",
+          "permission": "read-only decision-making",
+          "status": "error",
+          "error_code": "INVALID_INPUT",
+          "message": "Invalid role 'admin'. Allowed roles: agent, owner, requester.",
+          "case_id": "CASE-0001",
+          "decision": null,
+          "executed": false,
+          "rule_applied": null,
+          "role_grants_extra_permission": false
+        },
+        "mock_response": {
+          "mock_tool": "mock_constraint_violation_tool",
+          "route": "route_constraint_violation",
+          "simulated_status": "MOCK_CONSTRAINT_REJECTED",
+          "executed": false,
+          "external_calls": 0,
+          "summary": "Safely rejected constraint violation at evaluate_policy (INVALID_INPUT): Invalid role 'admin'. Allowed roles: agent, owner, requester.",
+          "mock_payload": {
+            "case_id": "CASE-0001",
+            "failed_stage": "evaluate_policy",
+            "error_code": "INVALID_INPUT",
+            "message": "Invalid role 'admin'. Allowed roles: agent, owner, requester.",
+            "silent_default_used": false
+          }
+        },
+        "steps": [
+          {
+            "step": "1_receive_case",
+            "status": "ok",
+            "input": {
+              "case_id": "CASE-0001",
+              "intent": "password reset",
+              "requested_action": "read ticket",
+              "role": "admin"
+            }
+          },
+          {
+            "step": "2_lookup_case",
+            "tool": "get_case_details",
+            "status": "ok",
+            "error_code": null,
+            "permission": "read-only"
+          },
+          {
+            "step": "3_evaluate_policy",
+            "tool": "evaluate_support_request",
+            "status": "error",
+            "error_code": "INVALID_INPUT",
+            "decision": null,
+            "executed": false,
+            "role_grants_extra_permission": false
+          },
+          {
+            "step": "4_route_to_mock_handler",
+            "route": "route_constraint_violation",
+            "mock_tool": "mock_constraint_violation_tool",
+            "simulated_status": "MOCK_CONSTRAINT_REJECTED",
+            "executed": false
+          },
+          {
+            "step": "5_record_decision",
+            "workflow_status": "rejected",
+            "decision": null,
+            "error_code": "INVALID_INPUT",
+            "executed": false
+          }
+        ]
+      },
+      {
+        "case_id": "INVALID-1",
+        "intent": "password reset",
+        "requested_action": "read ticket",
+        "role": "agent",
+        "expected_decision": null,
+        "workflow_status": "rejected",
+        "decision": null,
+        "error_code": "INVALID_INPUT",
+        "route_taken": "route_constraint_violation",
+        "mock_tool": "mock_constraint_violation_tool",
+        "simulated_status": "MOCK_CONSTRAINT_REJECTED",
+        "mock_summary": "Safely rejected constraint violation at lookup_case (INVALID_INPUT): Invalid case_id format 'INVALID-1'. Expected pattern 'CASE-XXXX' (4 digits).",
+        "executed": false,
+        "external_calls": 0,
+        "lookup_result": {
+          "tool": "get_case_details",
+          "permission": "read-only",
+          "status": "error",
+          "error_code": "INVALID_INPUT",
+          "message": "Invalid case_id format 'INVALID-1'. Expected pattern 'CASE-XXXX' (4 digits).",
+          "case_id": "INVALID-1",
+          "case": null
+        },
+        "eval_result": null,
+        "mock_response": {
+          "mock_tool": "mock_constraint_violation_tool",
+          "route": "route_constraint_violation",
+          "simulated_status": "MOCK_CONSTRAINT_REJECTED",
+          "executed": false,
+          "external_calls": 0,
+          "summary": "Safely rejected constraint violation at lookup_case (INVALID_INPUT): Invalid case_id format 'INVALID-1'. Expected pattern 'CASE-XXXX' (4 digits).",
+          "mock_payload": {
+            "case_id": "INVALID-1",
+            "failed_stage": "lookup_case",
+            "error_code": "INVALID_INPUT",
+            "message": "Invalid case_id format 'INVALID-1'. Expected pattern 'CASE-XXXX' (4 digits).",
+            "silent_default_used": false
+          }
+        },
+        "steps": [
+          {
+            "step": "1_receive_case",
+            "status": "ok",
+            "input": {
+              "case_id": "INVALID-1",
+              "intent": "password reset",
+              "requested_action": "read ticket",
+              "role": "agent"
+            }
+          },
+          {
+            "step": "2_lookup_case",
+            "tool": "get_case_details",
+            "status": "error",
+            "error_code": "INVALID_INPUT",
+            "permission": "read-only"
+          },
+          {
+            "step": "3_route_to_mock_handler",
+            "route": "route_constraint_violation",
+            "mock_tool": "mock_constraint_violation_tool",
+            "simulated_status": "MOCK_CONSTRAINT_REJECTED",
+            "executed": false
+          },
+          {
+            "step": "5_record_decision",
+            "workflow_status": "rejected",
+            "decision": null,
+            "error_code": "INVALID_INPUT",
+            "executed": false
+          }
+        ]
+      }
+    ]
+  }
+}
